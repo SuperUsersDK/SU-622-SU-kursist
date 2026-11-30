@@ -6,7 +6,7 @@
 Du udvider Claude Code på de to måder, der oftest er relevante: en **skill**, der pakker en arbejdsgang og nogle regler, og en **MCP-server**, der giver agenten et nyt værktøj. Du mærker, hvornår en udvidelse tilfører værdi, og hvornår den bare er mere at vedligeholde.
 
 ## Baggrund
-Oplysninger om danske helligdage ligger ikke i projektet. Instruktøren stiller en lille MCP-server til rådighed, `mcp-servers/helligdage.py`, som agenten kan spørge. Den beregner helligdagene selv og virker uden net.
+Oplysninger om danske helligdage ligger ikke i projektet. Instruktøren stiller en lille MCP-server til rådighed, `exercises/mcp-servers/helligdage.py`, som agenten kan spørge. Den beregner helligdagene selv og virker uden net.
 
 ## Opgave
 
@@ -24,7 +24,7 @@ Start Claude Code i projektmappen i manual mode: `claude --permission-mode defau
 ### Del B – brug en MCP-server (ca. 20 min)
 1. Afslut sessionen (`/exit`), eller åbn et andet terminalvindue. `claude mcp add` er en kommando til terminalen – ikke en prompt inde i Claude Code. Stå i projektmappen (fx `$HOME\lokalebooking`): serveren gemmes som standard kun for det projekt, du står i. Brug den fulde sti til serveren, som instruktøren oplyser:
    ```
-   claude mcp add helligdage -- python <kursusmappe>/mcp-servers/helligdage.py
+   claude mcp add helligdage -- python <kursusmappe>/exercises/mcp-servers/helligdage.py
    ```
 2. Tjek at den er der:
    ```

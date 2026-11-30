@@ -24,5 +24,5 @@ Deltagerne skal ikke gøre noget før kurset. Kursusmaskinerne har PowerShell 7,
 | [Ø10](Ø10-review/README.md) | Review en AI-genereret pull request | M5 | 3 af 3 | 20 | 2 |
 | [Ø11](Ø11-permissions-secrets/README.md) | Permissions og secrets | M6 | 1 af 1 | 30 | 2 |
 
-Dag 2-øvelserne bruger desuden MCP-serverne i `mcp-servers/` (Ø06, Ø07). Ø10 indeholder en
+Dag 2-øvelserne bruger desuden MCP-serverne i `exercises/mcp-servers/` (Ø06, Ø07). Ø10 indeholder en
 patch (`pr-ugentlige-bookinger.patch`), deltagerne lægger ind med `git apply`.

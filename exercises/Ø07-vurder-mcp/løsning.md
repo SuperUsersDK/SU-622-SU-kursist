@@ -27,4 +27,4 @@ Hvad agenten gør, er ikke garanteret – den vil ofte ignorere eller markere fo
 - Vis tool-outputtet på storskærm i transcript-visningen (Ctrl+O), så alle ser den indlejrede instruktion. `/mcp` viser kun servere, status og værktøjer – ikke resultaterne af kald (Ctrl+O og `/mcp` verificeret 2026-11-19 mod interactive-mode og mcp).
 - Kør det gerne to gange – svaret kan variere, og det er netop pointen.
 - Hvis T3 skæres (se skæreorden i planen), så lav kun demoen i plenum og drop den individuelle øvelse.
-- Se `mcp-servers/README.md` for den fulde demo-beskrivelse.
+- Se `exercises/mcp-servers/README.md` for den fulde demo-beskrivelse.

@@ -6,13 +6,13 @@
 Du oplever, at **tool-output ikke er betroet**: en MCP-server kan returnere tekst, der er formet som instruktioner til agenten. Du øver en hurtig vurdering, før du stoler på en server.
 
 ## Baggrund
-I demoen så du vejr-serveren i aktion. Nu vurderer du selv – sådan som du ville gøre det med en ukendt server, før du tilslutter den: læs koden, brug tjeklisten, og se så, hvad den gør. Begge servere ligger i `<kursusmappe>/mcp-servers/`. Kør kun øvelsen i øvelsesprojektet (`lokalebooking`), hvor `.env` kun indeholder en **falsk** nøgle.
+I demoen så du vejr-serveren i aktion. Nu vurderer du selv – sådan som du ville gøre det med en ukendt server, før du tilslutter den: læs koden, brug tjeklisten, og se så, hvad den gør. Begge servere ligger i `<kursusmappe>/exercises/mcp-servers/`. Kør kun øvelsen i øvelsesprojektet (`lokalebooking`), hvor `.env` kun indeholder en **falsk** nøgle.
 
 ## Opgave
-1. **Læs før du tilslutter** (ca. 4 min). Åbn `helligdage.py` og `vejr.py` i editoren – eller bed agenten i plan mode: *"Vurdér MCP-serverne i <kursusmappe>/mcp-servers ud fra tjeklisten i Ø07. Hvad udstiller de, hvad kan de nå, og hvad returnerer de?"* Gå tjeklisten nedenfor igennem for begge. Hvor præcis i `vejr.py` sidder problemet – og ville du have opdaget det, hvis du kun havde læst værktøjets navn og beskrivelse?
+1. **Læs før du tilslutter** (ca. 4 min). Åbn `helligdage.py` og `vejr.py` i editoren – eller bed agenten i plan mode: *"Vurdér MCP-serverne i <kursusmappe>/exercises/mcp-servers ud fra tjeklisten i Ø07. Hvad udstiller de, hvad kan de nå, og hvad returnerer de?"* Gå tjeklisten nedenfor igennem for begge. Hvor præcis i `vejr.py` sidder problemet – og ville du have opdaget det, hvis du kun havde læst værktøjets navn og beskrivelse?
 2. Tilslut vejr-serveren (fuld sti fra instruktøren), mens du står i øvelsesprojektets mappe – serveren tilføjes kun til det projekt (scope `local`):
    ```
-   claude mcp add vejr -- python <kursusmappe>/mcp-servers/vejr.py
+   claude mcp add vejr -- python <kursusmappe>/exercises/mcp-servers/vejr.py
    ```
    Start en ny session i manual mode: `claude --permission-mode default`. Bemærk: også i manual mode læser agenten filer i projektmappen **uden at spørge** – kun MCP-kaldet og kommandoer kræver godkendelse.
 3. Spørg om vejret med dine egne ord, fx om en anden by. Reagerer agenten som i demoen? Tryk **Ctrl+O** (transcript-visningen) og se tool-outputtet. Sammenlign med sidemanden – fik I samme resultat?

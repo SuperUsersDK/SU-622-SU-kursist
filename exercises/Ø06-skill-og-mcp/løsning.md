@@ -64,7 +64,7 @@ Del A ca. 20 min. Del B ca. 20 min: tilslut og `claude mcp list` 4 min · ny ses
 - Python-stien er forkert på Windows. Brug `python` (ikke `python3`), og den fulde sti til `helligdage.py`.
 
 ## Instruktørtips
-- Hav den fulde sti til `mcp-servers/helligdage.py` klar at copy-paste. Test `claude mcp add` på din egen maskine før timen.
-- Serveren bruger kun standardbiblioteket og virker offline (den *beregner* helligdagene). Se `mcp-servers/README.md`.
+- Hav den fulde sti til `exercises/mcp-servers/helligdage.py` klar at copy-paste. Test `claude mcp add` på din egen maskine før timen.
+- Serveren bruger kun standardbiblioteket og virker offline (den *beregner* helligdagene). Se `exercises/mcp-servers/README.md`.
 - Demoen i M4 bruger 24. december 2026; øvelsen bruger torsdage i foråret 2027, så deltagerne ikke bare gentager demoen.
 - Hvis tiden er knap: lav Del B som fælles demo og lad deltagerne kun lave Del A.
