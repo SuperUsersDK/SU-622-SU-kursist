@@ -1,0 +1,7 @@
+[
+  {"id": "kronborg", "name": "Kronborg", "capacity": 12, "equipment": ["screen", "video"], "building": "main", "floor": 2},
+  {"id": "frederiksborg", "name": "Frederiksborg", "capacity": 6, "equipment": ["screen"], "building": "main", "floor": 2},
+  {"id": "fredensborg", "name": "Fredensborg", "capacity": 4, "equipment": [], "building": "main", "floor": 1},
+  {"id": "rosenborg", "name": "Rosenborg", "capacity": 20, "equipment": ["screen", "video", "whiteboard"], "building": "annex", "floor": 1},
+  {"id": "amalienborg", "name": "Amalienborg", "capacity": 8, "equipment": ["whiteboard"], "building": "annex", "floor": 2}
+]

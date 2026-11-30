@@ -1,0 +1,307 @@
+# SU-622 Claude Code for udviklere – snydeark
+
+Alle kommandoer er fra kurset og gennemgået mod code.claude.com/docs 2026-11-30 (Claude Code 2.1.332); et afsnit med
+sin egen dato blev derudover tjekket i detaljer den dag.
+Claude Code ændrer sig hurtigt – er noget anderledes hos dig, så tjek `/help` og dokumentationen.
+
+## Installation og første session
+
+```
+irm https://claude.ai/install.ps1 | iex          # Windows (PowerShell 7)
+curl -fsSL https://claude.ai/install.sh | bash   # macOS / Linux / WSL
+claude --version
+claude doctor                                     # når noget ikke virker
+```
+
+| I sessionen | Hvad det gør |
+|---|---|
+| `/status` | konto, model og version |
+| `/help` | kommandoer |
+| `/model` | vælg model |
+| `/exit` | afslut |
+
+## Arbejdsformer og permissions
+
+- **Shift+Tab** skifter mellem manual → accept edits → plan → auto.
+- `claude --permission-mode default` starter i manual mode (`manual` er det navn, `claude --help` viser – de er ens); `claude --permission-mode plan` i plan mode.
+- `/plan <opgave>` går i plan mode med en opgave.
+- Navnene i settings og `--permission-mode`: `default` (manual), `acceptEdits` (accept edits), `plan`, `auto`, `dontAsk` (kun det, allow-reglerne tillader – til CI) og `bypassPermissions` (kun i isolerede containere).
+
+`.claude/settings.json` – reglerne vurderes deny → ask → allow:
+
+```json
+{
+  "permissions": {
+    "allow": ["Bash(python -m pytest *)", "PowerShell(python -m pytest *)"],
+    "ask":   ["Bash(git push *)", "PowerShell(git push *)"],
+    "deny":  ["Read(./.env)"]
+  }
+}
+```
+
+På Windows kører Claude Code ofte kommandoer i PowerShell, som har sine egne regler (`PowerShell(...)`) – skriv derfor
+hver regel for begge. En `Bash(...)`-deny-regel slår PowerShell-værktøjet fra, medmindre der også står en
+`PowerShell(...)`-regel i settings. Husk: regler matcher det, Claude Code kan *se* i en kommando. Et script, der selv åbner en fil, ser reglen ikke.
+Rigtige secrets skal ligge, hvor agenten ikke kan nå dem. Sandboxen (`"sandbox": {"enabled": true}`) virker på
+macOS, Linux og WSL2 – ikke på native Windows.
+Tjek JSON'en efter hver ændring: `python -m json.tool .claude/settings.json` – en syntaksfejl (også en `//`-kommentar)
+gør, at filen ikke indlæses, og Claude Code viser en "Settings Error" ved start.
+
+## Kontekst og instruktioner
+
+| Kommando | Brug den når |
+|---|---|
+| `/init` | du vil have et første udkast til `CLAUDE.md` |
+| `/memory` | du vil se og åbne instruktionsfilerne |
+| `/context all` | du vil se, hvad der fylder – og om din `CLAUDE.md` er indlæst |
+| `/compact <fokus>` | samme opgave, lang historik |
+| `/clear` | ny opgave – én opgave, én session |
+| `/resume` · `claude --continue` | du vil tilbage til en tidligere session |
+
+`CLAUDE.md` kan importere andre filer: `@AGENTS.md`, `@docs/arkitektur.md`.
+Skriv det, agenten ikke kan gætte: kommandoer, regler, hvad der ikke må røres.
+
+## Hvor ligger hvad? `.claude`-mappen
+
+*Dette afsnit er verificeret mod code.claude.com/docs (claude-directory, settings, memory, mcp, skills, sub-agents)
+2026-11-14, Claude Code 2.1.325.*
+
+Opsætningen findes på tre niveauer, og de samme slags filer går igen på hvert niveau:
+
+| Niveau | Hvor | Gælder for | I Git? |
+|---|---|---|---|
+| **Dig** | `~/.claude/` | dig, i alle projekter | nej |
+| **Teamet** | `<projekt>/` og `<projekt>/.claude/` | alle, der arbejder i projektet | ja |
+| **Dig i dette projekt** | `*.local.*`-filerne i projektet | kun dig, kun her | nej |
+
+Over dem ligger organisationens **managed**-filer, som IT kan rulle ud, og som ingen kan overstyre (se nedenfor).
+På Windows er `~` din brugermappe: `~/.claude/` er `%USERPROFILE%\.claude` (PowerShell: `$HOME\.claude`).
+
+### Din opsætning – gælder i alle projekter
+
+```
+~/.claude/                      # DIG – aldrig i Git
+├── CLAUDE.md                   # dine instruktioner, indlæses i hver session
+│                               #   fx "svar på dansk", "jeg bruger pwsh"
+├── settings.json               # dine permissions, hooks, env, model ...
+├── keybindings.json            # egne tastaturgenveje
+├── rules/*.md                  # dine regler – indlæses før projektets
+├── skills/<navn>/SKILL.md      # dine skills: /navn, eller agenten vælger
+│                               #   dem selv ud fra description
+├── agents/<navn>.md            # dine subagents
+├── output-styles/*.md          # egne output styles
+├── plugins/                    # installerede plugins – styres med /plugin
+└── projects/<projektets-sti>/  # én mappe pr. projekt, navngivet efter
+    │                           #   stien: / bliver til -
+    ├── <session-id>.jsonl      # hele samtalen; slettes efter 30 dage
+    └── memory/                 # auto memory – Claudes egne noter
+        ├── MEMORY.md           #   første 200 linjer / 25 KB indlæses
+        └── <emne>.md           #   læses først, når de er relevante
+
+~/.claude.json                  # en FIL ved siden af mappen – ikke i den.
+                                #   Bl.a. MCP-servere med scope user og local
+```
+
+### Projektet – teamets opsætning
+
+```
+<projekt>/                      # TEAMET – committes og deles via Git
+├── CLAUDE.md                   # projektets instruktioner
+│                               #   (må også ligge som .claude/CLAUDE.md)
+├── CLAUDE.local.md             # kun dig, kun her – læg den i .gitignore
+├── AGENTS.md                   # læses kun, hvis der IKKE er en CLAUDE.md.
+│                               #   Har I begge: skriv @AGENTS.md i CLAUDE.md
+├── .mcp.json                   # teamets MCP-servere – i RODEN,
+│                               #   ikke i .claude/
+├── src/
+│   └── CLAUDE.md               # undermappe: indlæses først, når agenten
+│                               #   læser eller retter filer i src/
+└── .claude/
+    ├── settings.json           # teamets permissions og hooks
+    ├── settings.local.json     # kun dig – dine egne allow-regler o.l.
+    ├── rules/                  # instruktioner delt op i flere filer
+    │   ├── test.md             #   uden paths: indlæses ved start
+    │   └── frontend/react.md   #   med paths: i frontmatter: indlæses,
+    │                           #   når en matchende fil røres
+    ├── skills/<navn>/SKILL.md  # teamets skills
+    ├── agents/<navn>.md        # teamets subagents
+    ├── commands/*.md           # gammelt format – lav nye som skills
+    └── hooks/                  # IKKE en fast mappe: hooks står i
+                                #   settings.json. Scriptet, de kalder,
+                                #   kan ligge her (som i Ø09)
+```
+
+### Organisationen – managed
+
+| | Windows | macOS | Linux / WSL |
+|---|---|---|---|
+| Settings | `C:\Program Files\ClaudeCode\managed-settings.json` | `/Library/Application Support/ClaudeCode/managed-settings.json` | `/etc/claude-code/managed-settings.json` |
+| Instruktioner | `C:\Program Files\ClaudeCode\CLAUDE.md` | `/Library/Application Support/ClaudeCode/CLAUDE.md` | `/etc/claude-code/CLAUDE.md` |
+
+Samme mappe kan også indeholde `managed-mcp.json` (organisationens MCP-servere). På Windows kan IT også lægge
+settings i registreringsdatabasen (`HKLM\SOFTWARE\Policies\ClaudeCode`, via Group Policy eller Intune) – den vinder over
+filen.
+
+### Hvem vinder?
+
+**Settings – det højeste niveau vinder:**
+
+1. Managed (IT) – kan ikke overstyres
+2. Kommandolinjen (`claude --settings ...`)
+3. `.claude/settings.local.json`
+4. `.claude/settings.json`
+5. `~/.claude/settings.json`
+
+Står samme nøgle flere steder, vinder det højeste niveau. Lister som `permissions.allow` lægges **sammen**.
+Permissions vurderes deny → ask → allow, og en **deny på ét niveau kan ikke åbnes af en allow på et andet** –
+hverken fra projektet eller fra dig.
+
+**CLAUDE.md – alt lægges sammen:**
+
+Intet overskrives. Filerne sættes efter hinanden i context window'et, bredest først:
+managed → `~/.claude/CLAUDE.md` (og `~/.claude/rules/`) → overmapper → projektets `CLAUDE.md` (og `.claude/rules/`).
+Hver mappes `CLAUDE.local.md` kommer lige efter samme mappes `CLAUDE.md`. Undermapper kommer til, når agenten arbejder i dem.
+Siger to filer noget forskelligt, er der ingen fast regel for, hvad Claude følger – **undgå modstrid** i stedet for at
+regne med rækkefølgen.
+
+**Skills og subagents med samme navn:** for skills vinder din personlige over projektets. For subagents er det
+omvendt: projektets vinder over din personlige.
+
+**MCP-servere har tre scopes:** `local` (kun dig, dette projekt) og `user` (dig, alle projekter) gemmes i
+`~/.claude.json`. `project` (hele teamet) gemmes i `.mcp.json` i projektroden. Første gang en server fra `.mcp.json`
+skal bruges, spørger Claude Code, om du stoler på den.
+
+### settings.local.json og Git
+
+Når Claude Code selv opretter `.claude/settings.local.json`, lægger den
+`**/.claude/settings.local.json` i dine **globale** git excludes. Opretter du filen i hånden, skal du selv
+gitignore den. Tjek med:
+
+```
+git check-ignore -v .claude/settings.local.json   # intet output = filen er IKKE ignoreret
+```
+
+### Hvad er indlæst lige nu?
+
+| Kommando | Viser |
+|---|---|
+| `/status` | linjen *Setting sources*: hvilke settings-filer der er indlæst, og om managed settings gælder |
+| `/memory` | instruktionsfilerne (`CLAUDE.md`, `CLAUDE.local.md`, auto memory) – og åbner dem |
+| `/context` | hvad der fylder i context window'et: instruktioner, skills, MCP-værktøjer |
+| `/permissions` | de allow-, ask- og deny-regler, der gælder |
+| `/hooks` · `/mcp` · `/skills` | indlæste hooks, MCP-servere og skills |
+| `/reload-skills` | indlæs skills igen – fx en ny `.claude/skills/`-mappe midt i en session |
+| Ctrl+O | transcript-visningen: se præcis, hvad et værktøj (fx en MCP-server) returnerede |
+| `claude --safe-mode` | start uden CLAUDE.md, skills, hooks og MCP – til at finde ud af, hvad der driller |
+
+## Model og forbrug
+
+```
+/model sonnet       # skift model – gemmes som standard for nye sessioner
+/model opusplan     # Opus planlægger, Sonnet udfører
+/effort low         # mindre tænkning
+/usage              # forbrug og grænser
+```
+
+Det, der driver forbruget: kontekstens størrelse, tænkning, model, subagents og store værktøjssvar.
+
+## Fra krav til kode og debugging
+
+- Lad agenten læse koden og stille spørgsmål, **før** den skriver kode.
+- Plan mode før større ændringer. Små skridt, tests i hvert skridt.
+- **Ctrl+G** åbner agentens plan i din editor, så du kan rette den, før du godkender.
+- `!kommando` kører en kommando direkte og lægger outputtet i samtalen (på Windows i Git Bash) – fx `!python -m pytest`.
+- Kører agenten i ring (samme fejl tredje gang): Esc → rul tilbage → `/clear` → skarpere prompt.
+- Debugging: reproducér med en fejlende test først, bed om hypoteser, ret til sidst.
+
+## Fortryd
+
+```
+Esc Esc  eller  /rewind       # tilbage til et checkpoint (kode og/eller samtale)
+git status                     # hvad er ændret?
+git diff --stat                # hvor meget?
+git stash                      # læg det væk
+git restore .                  # kassér ændringer i sporede filer
+git clean -n                   # vis nye filer (tør-kørsel først)
+```
+
+Checkpoints dækker agentens filredigeringer – ikke filer, som kun shell-kommandoer har ændret. Git er dit sikkerhedsnet.
+
+## Skills, MCP og subagents
+
+```
+.claude/skills/<navn>/SKILL.md     # skill: frontmatter med description (name er valgfri – ellers mappenavnet), så en fremgangsmåde
+.claude/agents/<navn>.md           # subagent: name, description, tools, model
+```
+
+En skill kaldes med `/<navn>` – fx `/ny-regel` fra Ø06 eller `/release-notes` fra M4.
+
+```markdown
+---
+name: reviewer
+description: Reviews the current diff for bugs. Never edits files.
+tools: Read, Grep, Glob, Bash
+model: sonnet          # sonnet, opus, haiku, fable, inherit eller et model-id; uden: hovedsessionens model
+---
+Run git diff. Report file, line, what and why.
+```
+
+En subagent har sit eget context window: research på en billigere model, review med friske øjne. Hver subagent koster tokens oveni.
+
+```
+claude mcp add <navn> -- <kommando>   # tilslut en lokal MCP-server
+claude mcp list                        # hvad er tilsluttet
+claude mcp remove <navn>
+/mcp                                   # status og værktøjer i sessionen
+```
+
+En MCP-server er et værktøj for agenten i sessionen – ikke en afhængighed for dit program.
+Læs en MCP-server, et plugin eller et hook, før du installerer det: tool-output kan indeholde instruktioner.
+
+## Hooks
+
+`.claude/settings.json`:
+
+```json
+{ "hooks": { "PostToolUse": [{
+    "matcher": "Edit|Write",
+    "hooks": [{ "type": "command",
+                "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run_tests.py\"" }]
+}]}}
+```
+
+| Exit-kode | Hvad sker der |
+|---|---|
+| `0` | intet vises for agenten |
+| `2` | stderr vises for agenten |
+| alt andet | kun en kort notits til dig |
+
+`/hooks` viser, hvilke hooks der er indlæst. Vises dit hook ikke: `python -m json.tool .claude/settings.json`.
+
+## Review
+
+```
+/code-review              # branchen + ucommittede ændringer
+/code-review HEAD~1..HEAD # kun den seneste commit
+/code-review high 1234    # en pull request
+/security-review          # sikkerhed i branchens ændringer
+```
+
+Grønne tests er ikke nok: læs diffen, prøv grænsetilfælde, og spørg om testen faktisk beviser noget.
+
+## Når noget ikke indlæses
+
+| Symptom | Tjek |
+|---|---|
+| `CLAUDE.md` bliver ignoreret | `/context all` – står filen under Memory files? |
+| `AGENTS.md` indlæses ikke | Findes der også en `CLAUDE.md`? Så skal den importere `@AGENTS.md` |
+| MCP-server eller hook virker ikke | `/mcp`, `/hooks`, `claude --debug` |
+| `.mcp.json` bliver ignoreret | Ligger den i projektroden – og ikke i `.claude/`? |
+| En setting virker ikke | `/status` → *Setting sources*: er filen indlæst? Overstyres den af et højere niveau? |
+| Noget helt andet | `/doctor` – eller `claude --safe-mode` uden udvidelser |
+
+## Tre ting at tage med
+
+1. **Kontekst og krav:** agenten ved kun det, den får. Plan før kode. Små, verificerbare skridt.
+2. **Feedback-loops:** tests, Git og hooks. Review AI-kode skarpt.
+3. **Sikker brug:** permissions bevidst, secrets i lag – og ansvaret for koden er stadig dit.

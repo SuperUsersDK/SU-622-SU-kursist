@@ -1,0 +1,6 @@
+[
+  {"id": 1, "booking_id": 2, "item_id": "coffee", "quantity": 18},
+  {"id": 2, "booking_id": 4, "item_id": "breakfast", "quantity": 8},
+  {"id": 3, "booking_id": 4, "item_id": "coffee", "quantity": 8},
+  {"id": 4, "booking_id": 7, "item_id": "lunch", "quantity": 10}
+]

@@ -1,0 +1,117 @@
+diff --git a/lokalebooking/booking.py b/lokalebooking/booking.py
+index cdc4e58..844acc8 100644
+--- a/lokalebooking/booking.py
++++ b/lokalebooking/booking.py
+@@ -1,4 +1,4 @@
+-from datetime import date, datetime, time
++from datetime import date, datetime, time, timedelta
+ 
+ from .models import Booking, Room
+ from .storage import Storage
+@@ -110,6 +110,30 @@ class BookingService:
+         self.storage.save_bookings(bookings)
+         return booking
+ 
++    def create_weekly_bookings(
++        self,
++        room_id: str,
++        title: str,
++        organizer: str,
++        start: datetime,
++        end: datetime,
++        attendees: int,
++        weeks: int,
++    ) -> list[Booking]:
++        """Book the same slot every week for ``weeks`` weeks."""
++        created: list[Booking] = []
++        for i in range(1, weeks):
++            occ_start = start + timedelta(weeks=i)
++            occ_end = end + timedelta(weeks=i)
++            try:
++                booking = self.create_booking(
++                    room_id, title, organizer, occ_start, occ_end, attendees
++                )
++                created.append(booking)
++            except BookingError:
++                continue
++        return created
++
+     def cancel_booking(self, booking_id: int) -> Booking:
+         bookings = self.storage.load_bookings()
+         remaining = [b for b in bookings if b.id != booking_id]
+diff --git a/lokalebooking/cli.py b/lokalebooking/cli.py
+index d53dbac..7be1e51 100644
+--- a/lokalebooking/cli.py
++++ b/lokalebooking/cli.py
+@@ -42,6 +42,17 @@ def build_parser() -> argparse.ArgumentParser:
+     book.add_argument("--notify", action="store_true",
+                       help="show the calendar notification for the booking")
+ 
++    weekly = commands.add_parser("book-weekly", help="book the same slot every week")
++    weekly.add_argument("--room", required=True)
++    weekly.add_argument("--title", required=True)
++    weekly.add_argument("--organizer", required=True)
++    weekly.add_argument("--start", required=True, type=datetime.fromisoformat,
++                        help='"YYYY-MM-DD HH:MM"')
++    weekly.add_argument("--end", required=True, type=datetime.fromisoformat,
++                        help='"YYYY-MM-DD HH:MM"')
++    weekly.add_argument("--attendees", required=True, type=int)
++    weekly.add_argument("--weeks", required=True, type=int)
++
+     cancel = commands.add_parser("cancel", help="cancel a booking")
+     cancel.add_argument("id", type=int)
+     cancel.add_argument("--notify", action="store_true",
+@@ -207,6 +218,20 @@ def main(argv: list[str] | None = None) -> int:
+             if args.notify:
+                 print(build_notification(booking))
+ 
++        elif args.command == "book-weekly":
++            bookings = service.create_weekly_bookings(
++                room_id=args.room,
++                title=args.title,
++                organizer=args.organizer,
++                start=args.start,
++                end=args.end,
++                attendees=args.attendees,
++                weeks=args.weeks,
++            )
++            for booking in bookings:
++                print(f"Booked #{booking.id}: {booking.room_id} "
++                      f"{booking.start:%Y-%m-%d %H:%M}-{booking.end:%H:%M}")
++
+         elif args.command == "cancel":
+             booking = service.cancel_booking(args.id)
+             print(f"Cancelled #{args.id}")
+diff --git a/tests/test_weekly.py b/tests/test_weekly.py
+new file mode 100644
+index 0000000..bd27806
+--- /dev/null
++++ b/tests/test_weekly.py
+@@ -0,0 +1,27 @@
++from datetime import datetime
++
++from lokalebooking.booking import BookingService
++from lokalebooking.storage import Storage
++
++
++def test_weekly_booking_creates_bookings(tmp_path):
++    import json
++
++    (tmp_path / "rooms.json").write_text(
++        json.dumps([{"id": "small", "name": "Small", "capacity": 4, "equipment": []}]),
++        encoding="utf-8",
++    )
++    (tmp_path / "bookings.json").write_text("[]", encoding="utf-8")
++    service = BookingService(Storage(tmp_path))
++
++    created = service.create_weekly_bookings(
++        room_id="small",
++        title="Weekly sync",
++        organizer="Anna",
++        start=datetime(2026, 12, 9, 9, 0),
++        end=datetime(2026, 12, 9, 9, 30),
++        attendees=3,
++        weeks=4,
++    )
++
++    assert created

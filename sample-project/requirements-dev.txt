@@ -1,0 +1,2 @@
+# Only needed for running the tests. The tool itself uses the standard library only.
+pytest>=8

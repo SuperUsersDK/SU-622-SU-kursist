@@ -1,0 +1,10 @@
+[
+  {"initials": "MH", "name": "Mette Holm", "email": "mh@example.invalid", "department": "HR"},
+  {"initials": "JK", "name": "Jens Kofoed", "email": "jk@example.invalid", "department": "Management"},
+  {"initials": "AB", "name": "Anna Berg", "email": "ab@example.invalid", "department": "Development"},
+  {"initials": "PL", "name": "Peter Lund", "email": "pl@example.invalid", "department": "Development"},
+  {"initials": "LN", "name": "Lars Nygaard", "email": "ln@example.invalid", "department": "Sales"},
+  {"initials": "SD", "name": "Sofie Dahl", "email": "sd@example.invalid", "department": "Development"},
+  {"initials": "KR", "name": "Karen Riis", "email": "kr@example.invalid", "department": "Facilities"},
+  {"initials": "TM", "name": "Thomas Mikkelsen", "email": "tm@example.invalid", "department": "Sales"}
+]

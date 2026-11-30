@@ -1,0 +1,6 @@
+[
+  {"id": "coffee", "name": "Coffee and tea", "price_ore": 2500},
+  {"id": "fruit", "name": "Fruit bowl", "price_ore": 3000},
+  {"id": "breakfast", "name": "Breakfast", "price_ore": 6500},
+  {"id": "lunch", "name": "Lunch", "price_ore": 9500}
+]

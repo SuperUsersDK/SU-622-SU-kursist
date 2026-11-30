@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "room_id": "kronborg",
+    "title": "Weekly planning",
+    "organizer": "Mette",
+    "start": "2026-12-07T09:00",
+    "end": "2026-12-07T10:00",
+    "attendees": 9,
+    "source": "cli"
+  },
+  {
+    "id": 2,
+    "room_id": "rosenborg",
+    "title": "All hands",
+    "organizer": "Jens",
+    "start": "2026-12-07T14:00",
+    "end": "2026-12-07T15:30",
+    "attendees": 18,
+    "source": "cli"
+  },
+  {
+    "id": 3,
+    "room_id": "frederiksborg",
+    "title": "1:1 Anna/Peter",
+    "organizer": "Anna",
+    "start": "2026-12-08T10:00",
+    "end": "2026-12-08T10:30",
+    "attendees": 2,
+    "source": "cli"
+  },
+  {
+    "id": 4,
+    "room_id": "kronborg",
+    "title": "Sales: customer workshop",
+    "organizer": "Lars",
+    "start": "2026-12-09T09:00",
+    "end": "2026-12-09T11:00",
+    "attendees": 8,
+    "source": "cli"
+  },
+  {
+    "id": 5,
+    "room_id": "amalienborg",
+    "title": "Architecture review",
+    "organizer": "Sofie",
+    "start": "2026-12-09T13:00",
+    "end": "2026-12-09T15:00",
+    "attendees": 6,
+    "source": "cli"
+  },
+  {
+    "id": 6,
+    "room_id": "fredensborg",
+    "title": "Interview",
+    "organizer": "Mette",
+    "start": "2026-12-10T08:30",
+    "end": "2026-12-10T09:30",
+    "attendees": 3,
+    "source": "cli"
+  },
+  {
+    "id": 7,
+    "room_id": "rosenborg",
+    "title": "Christmas lunch planning",
+    "organizer": "Jens",
+    "start": "2026-12-10T12:00",
+    "end": "2026-12-10T13:00",
+    "attendees": 10,
+    "source": "cli"
+  },
+  {
+    "id": 8,
+    "room_id": "kronborg",
+    "title": "Sprint review",
+    "organizer": "Sofie",
+    "start": "2026-12-11T14:00",
+    "end": "2026-12-11T15:00",
+    "attendees": 11,
+    "source": "cli"
+  }
+]
