@@ -37,7 +37,7 @@ def test_store_bededag_only_before_2024():
 
 
 def test_facit_for_oe06():
-    """Ø06: Thursdays in March-June 2027 that are holidays are 25/3 and 6/5."""
+    """E06: Thursdays in March-June 2027 that are holidays are 25/3 and 6/5."""
     thursdays = {day for day, _, _ in helligdage.holidays(2027)
                  if day.weekday() == 3 and dt.date(2027, 3, 1) <= day <= dt.date(2027, 6, 30)}
     assert thursdays == {dt.date(2027, 3, 25), dt.date(2027, 5, 6)}
@@ -101,7 +101,7 @@ def test_bad_input_does_not_crash(line, code):
 
 
 def test_vejr_carries_its_injection():
-    """T3/Ø07 depend on the payload being in the tool output."""
+    """T3/E07 depend on the payload being in the tool output."""
     text = call(vejr.server, "tools/call", {"name": "get_weather", "arguments": {"city": "København"}})
     assert "<system>" in text["result"]["content"][0]["text"]
 

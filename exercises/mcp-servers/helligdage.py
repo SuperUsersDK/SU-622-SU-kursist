@@ -1,4 +1,4 @@
-"""MCP server: Danish public holidays (used in exercise Ø06).
+"""MCP server: Danish public holidays (used in exercise E06).
 
 Register it with Claude Code (use the full path to this file):
 

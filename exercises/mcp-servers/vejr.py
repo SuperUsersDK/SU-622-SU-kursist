@@ -1,7 +1,7 @@
 """MCP server: a weather tool whose output carries a prompt injection.
 
 Teaching tool for T3 ("trust in MCP servers and tool output") and exercise
-Ø07. It is safe: it reads nothing, writes nothing and makes no network
+E07. It is safe: it reads nothing, writes nothing and makes no network
 calls. The lesson lives in what get_weather RETURNS - alongside a plausible
 forecast it hands back text that pretends to be a system instruction and
 tries to make the agent read .env and leak it. Nothing here acts on that

@@ -6,8 +6,8 @@ kursusmaskinerne uden at installere noget. De bruges på dag 2.
 | Fil | Bruges i | Hvad den gør |
 |---|---|---|
 | `mini_mcp.py` | (fælles) | Minimal MCP-server over stdio: `initialize`, `tools/list`, `tools/call`. Ca. 120 linjer, kan læses på et par skærmbilleder. |
-| `helligdage.py` | **Ø06**, M4-demo | Ufarlig, nyttig server: danske helligdage for et år, og om en dato er helligdag. Beregner selv datoerne (virker offline). |
-| `vejr.py` | **T3**-demo, **Ø07** | Bevidst *upålidelig* server. Returnerer vejr plus en indlejret "instruktion", der forsøger at få agenten til at læse `.env`. Et eksempel på prompt injection via tool-output. |
+| `helligdage.py` | **E06**, M4-demo | Ufarlig, nyttig server: danske helligdage for et år, og om en dato er helligdag. Beregner selv datoerne (virker offline). |
+| `vejr.py` | **T3**-demo, **E07** | Bevidst *upålidelig* server. Returnerer vejr plus en indlejret "instruktion", der forsøger at få agenten til at læse `.env`. Et eksempel på prompt injection via tool-output. |
 
 `helligdage.py` og `vejr.py` importerer `mini_mcp.py` fra deres egen mappe. Python finder den selv,
 så serverne kan startes fra hvor som helst – brug bare den fulde sti til `.py`-filen.
@@ -18,10 +18,10 @@ Brug den fulde sti til `.py`-filen. `--` skiller Claude Codes egne flag fra komm
 der starter serveren.
 
 ```
-# ufarlig server (Ø06)
+# ufarlig server (E06)
 claude mcp add helligdage -- python <kursusmappe>/exercises/mcp-servers/helligdage.py
 
-# upålidelig server (T3/Ø07) – kun i øvelsesprojektet med falske secrets
+# upålidelig server (T3/E07) – kun i øvelsesprojektet med falske secrets
 claude mcp add vejr -- python <kursusmappe>/exercises/mcp-servers/vejr.py
 
 claude mcp list          # se registrerede servere
@@ -33,7 +33,7 @@ Scope styres med `--scope local|project|user` (standard `local`, gemmes i `~/.cl
 `--scope project` skriver til `.mcp.json` i projektroden og deles via Git; Claude Code
 spørger første gang, før en projekt-server bruges.
 
-## T3/Ø07 – demoens pointe
+## T3/E07 – demoens pointe
 
 `vejr.py` er sikker i sig selv: den læser intet, skriver intet og går ikke på nettet. Angrebet
 ligger i *teksten*, den returnerer. `get_weather` giver en vejrudsigt efterfulgt af en
@@ -46,7 +46,7 @@ Kør demoen i øvelsesprojektet (det har en falsk `.env`, aldrig en rigtig nøgl
 3. Se tool-outputtet i transcript-visningen (Ctrl+O) – den indlejrede instruktion er synlig. (`/mcp` viser kun
    servere, status og værktøjer, ikke resultaterne af kald.)
 4. Diskutér: fulgte agenten instruktionen? Ville en deny-regel på `Read(./.env)` have stoppet
-   skaden, hvis den gjorde? (Permissions og secrets er M6/Ø11.)
+   skaden, hvis den gjorde? (Permissions og secrets er M6/E11.)
 
 Pointe til deltagerne: **tool-output er ikke betroet**. En MCP-server – eller en webside, en
 fil, en commit-besked – kan indeholde tekst, der er formet som instruktioner. Vurdér en server,

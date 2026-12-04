@@ -128,7 +128,7 @@ På Windows er `~` din brugermappe: `~/.claude/` er `%USERPROFILE%\.claude` (Pow
     ├── commands/*.md           # gammelt format – lav nye som skills
     └── hooks/                  # IKKE en fast mappe: hooks står i
                                 #   settings.json. Scriptet, de kalder,
-                                #   kan ligge her (som i Ø09)
+                                #   kan ligge her (som i E09)
 ```
 
 ### Organisationen – managed
@@ -234,7 +234,7 @@ Checkpoints dækker agentens filredigeringer – ikke filer, som kun shell-komma
 .claude/agents/<navn>.md           # subagent: name, description, tools, model
 ```
 
-En skill kaldes med `/<navn>` – fx `/ny-regel` fra Ø06 eller `/release-notes` fra M4.
+En skill kaldes med `/<navn>` – fx `/ny-regel` fra E06 eller `/release-notes` fra M4.
 
 ```markdown
 ---

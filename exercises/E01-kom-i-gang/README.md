@@ -1,0 +1,85 @@
+# E01 – Kom i gang med Claude Code
+
+**Modul:** M1 · **Niveau:** 1 af 1 · **Tid:** 40 min (heraf ca. 10 min installation) · **Forudsætninger:** Ingen – kursusmaskinen har PowerShell 7, Git og Python
+
+## Formål
+Du installerer Claude Code, får det op at køre på øvelsesprojektet, lader agenten forklare en ukendt kodebase og løser en lille opgave, mens du bevidst tager stilling til agentens permission prompts.
+
+## Opgave
+
+### Del A – installér Claude Code og tjek kursusnøglen (ca. 10 min)
+1. Åbn en terminal med profilen **"PowerShell"** – ikke "Windows PowerShell". Tjek, at det er PowerShell 7:
+   ```powershell
+   $PSVersionTable.PSVersion
+   ```
+   Den skal vise 7.x.
+2. Installér Claude Code med den native installer, som selv holder sig opdateret:
+   ```powershell
+   irm https://claude.ai/install.ps1 | iex
+   ```
+   (macOS/Linux: `curl -fsSL https://claude.ai/install.sh | bash`)
+3. Luk terminalen, åbn en ny, og tjek installationen:
+   ```
+   claude --version
+   claude doctor
+   ```
+4. Start Claude Code:
+   ```
+   claude
+   ```
+   (Her er arbejdsformen ligegyldig – du starter kun for at tjekke nøglen. Fra punkt 6 starter vi i manual mode.)
+   Instruktøren har lagt en personlig **kursusnøgle** (API-nøgle) på din maskine: den ligger i `.env` i kursusmappen, og Claude Code henter den selv via indstillingen `apiKeyHelper`. Du skal ikke logge ind. Skriv `/status` og tjek, at nøglen kommer fra `apiKeyHelper`. Afslut med `/exit`.
+   Nøglen gælder kun under kurset: den udløber af sig selv og slettes bagefter. Åbn ikke kursusmappens `.env`, vis den ikke på skærmen, og del eller commit den aldrig.
+
+Fejler noget i del A, så sig til med det samme – instruktøren hjælper, mens resten går videre.
+
+### Del B – øvelsesprojektet
+5. Kopiér `sample-project` til din egen arbejdsmappe og gør den til et Git-repository.
+
+   PowerShell 7 (Windows):
+   ```powershell
+   Copy-Item -Recurse <kursusmappe>\sample-project $HOME\lokalebooking
+   cd $HOME\lokalebooking
+   ```
+   bash:
+   ```bash
+   cp -r <kursusmappe>/sample-project ~/lokalebooking
+   cd ~/lokalebooking
+   ```
+   Har du ikke brugt Git på maskinen før, så sæt dit navn og din e-mail først (ellers fejler `git commit`):
+   ```
+   git config --global user.name "Dit Navn"
+   git config --global user.email "dig@firma.dk"
+   ```
+   Derefter (begge):
+   ```
+   git init
+   git add .
+   git commit -m "Udgangspunkt"
+   git tag start
+   python -m pytest
+   ```
+   Tagget `start` markerer projektets udgangspunkt. Det skal bruges i E10 på dag 2.
+6. Start Claude Code i projektmappen i manual mode, så du ser agentens permission prompts:
+   ```
+   claude --permission-mode default
+   ```
+   (Nyere versioner starter ellers i auto mode, hvor agenten selv afgør det meste. Det kigger vi på i M6.)
+7. Bed agenten forklare kodebasen (er du bagud, så nøjes med et kort spørgsmål og gå videre til punkt 8), fx: *"Forklar arkitekturen i dette projekt. Hvilke moduler er der, hvordan hænger de sammen, og hvordan kører man tests?"* Læg mærke til hvilke filer den læser.
+8. Tryk **Shift+Tab** et par gange og se, hvordan arbejdsformen skifter nederst i vinduet (Manual → accept edits → plan → auto). Stil i **plan mode** spørgsmålet: *"Hvordan ville du tilføje et filter til `rooms`-kommandoen, så man kun ser lokaler med mindst N pladser?"* Agenten må ikke ændre filer i plan mode – kun undersøge og foreslå. Når planen er klar, spørger Claude Code, om den skal udføres: vælg **"No, keep planning"** eller tryk **Esc**. Vælg ikke "Yes, and use auto mode" – den slår auto mode til, og så ser du ikke de godkendelser, punkt 10 handler om.
+9. Skift tilbage til Manual (Shift+Tab) og bed agenten implementere filteret som `rooms --min-capacity N`, inklusive en test.
+10. Når agenten beder om lov til at redigere en fil eller køre en kommando: **læs** hvad den vil, før du svarer. Vælg ikke "Yes, and switch to auto mode", hvis den dukker op – så er du ude af manual. Afvis mindst én gang med en begrundelse (fx *"nej, kør testene med `python -m pytest`"*) og se hvordan den reagerer.
+11. Kør selv `python -m pytest` og `python -m lokalebooking rooms --min-capacity 8`, og commit ændringen.
+12. Se tilbage på punkt 9–10 med agent-loopet fra sliden (forstå → handle → kontrollere): hvad gjorde agenten i hvert trin? Kørte den selv testene for at kontrollere sig selv – eller stoppede den, da den *troede*, den var færdig?
+
+## Når du er færdig
+- `claude --version` og `claude doctor` virker, og `/status` viser, at kursusnøglen (fra `apiKeyHelper`) er i brug.
+- `python -m lokalebooking rooms --min-capacity 8` viser kun Kronborg, Rosenborg og Amalienborg.
+- `python -m pytest` er grøn, og der er en ny test for filteret.
+- Du har set mindst én permission prompt og taget bevidst stilling til den.
+- Du kan pege på, hvor agenten forstod, handlede og kontrollerede i punkt 9–10.
+- Ændringen er committet, og `git tag` viser `start`.
+
+## Hvis du har ekstra tid
+- Prøv udvidelsen Claude Code for VS Code på samme projekt og sammenlign med terminalen.
+- Bed agenten om at gennemgå sin egen ændring: *"Gennemgå diffen og find svagheder."*
