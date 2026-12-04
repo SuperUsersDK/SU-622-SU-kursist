@@ -55,6 +55,25 @@ Fejler noget i del A, så sig til med det samme – instruktøren hjælper, mens
    cp -r <kursusmappe>/sample-project ~/lokalebooking
    cd ~/lokalebooking
    ```
+   Lav et **virtuelt environment** til projektet og installér pytest i det. Python er ikke sat op med pytest globalt, og
+   den slags pakker hører hjemme i projektets eget environment (`.venv/` er ignoreret af Git).
+
+   PowerShell 7 (Windows):
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   python -m pip install -r requirements-dev.txt
+   ```
+   bash:
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   python -m pip install -r requirements-dev.txt
+   ```
+   Prompten viser nu `(.venv)`. Environmentet gælder kun i den terminal, hvor du aktiverede det: **åbner du en ny
+   terminal i projektmappen** (fx i en senere øvelse), så kør aktiveringslinjen igen, før du starter `claude` – så
+   bruger agentens `python -m pytest` også environmentet.
+
    Har du ikke brugt Git på maskinen før, så sæt dit navn og din e-mail først (ellers fejler `git commit`):
    ```
    git config --global user.name "Dit Navn"

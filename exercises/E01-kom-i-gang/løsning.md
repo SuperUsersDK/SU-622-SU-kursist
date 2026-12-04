@@ -29,6 +29,10 @@ Verificeret mod code.claude.com/docs 2026-10-26.
   - *"Your apiKeyHelper script is failing"*: `C:\Kursus\SU-622\.env` mangler eller har stadig pladsholderen. `/status` viser hjælperens fejlbesked; ret `.env` uden at vise nøglen på skærmen.
   - Fejl 401: nøglen er udløbet eller forkert – eller en gammel `ANTHROPIC_API_KEY` er sat og vinder over `apiKeyHelper` (`Get-ChildItem Env:ANTHROPIC*`). Udløbne nøgler kan ikke genaktiveres – opret en ny og skriv den i `C:\Kursus\SU-622\.env`.
   - Firma-proxy eller antivirus blokerer installeren eller login – se `instructor/opsaetning.md`, "Hvis installationen fejler".
+- `No module named pytest`: deltageren har sprunget det virtuelle environment over, eller står i en ny terminal, hvor det ikke er aktiveret.
+  Kør `.venv\Scripts\Activate.ps1` i projektmappen (prompten viser `(.venv)`); mangler `.venv`, så lav det og kør
+  `python -m pip install -r requirements-dev.txt` (punkt 5). Startes `claude` fra en terminal uden aktiveret environment,
+  kører agentens `python -m pytest` mod det globale Python og fejler på samme måde.
 - `git commit` fejler med "Please tell me who you are": `user.name`/`user.email` er ikke sat på maskinen (se punkt 5).
 - Deltageren starter med `claude` uden `--permission-mode default` og ser ingen permission prompts, fordi standarden i nyere versioner er auto mode. Skift til Manual med Shift+Tab.
 - VS Code-udvidelsen lægger ikke `claude` på PATH. CLI'en skal installeres separat.

@@ -22,7 +22,7 @@ Start Claude Code i projektmappen i manual mode: `claude --permission-mode defau
 4. **Skill eller CLAUDE.md?** Læg skillen ved siden af din `CLAUDE.md` fra E02. Hvilke linjer i skillen gælder *altid*, uanset opgave (fx naive datetimes og "rør ikke `data/*.json`")? De hører hjemme i `CLAUDE.md`, som altid er indlæst – ikke i en skill, der kun indlæses, når den bliver valgt. Flyt dem, så skillen kun beskriver fremgangsmåden. Var en linje i `CLAUDE.md` nok til noget af det, du ville bruge skillen til?
 
 ### Del B – brug en MCP-server (ca. 20 min)
-1. Afslut sessionen (`/exit`), eller åbn et andet terminalvindue. `claude mcp add` er en kommando til terminalen – ikke en prompt inde i Claude Code. Stå i projektmappen (fx `$HOME\lokalebooking`): serveren gemmes som standard kun for det projekt, du står i. Brug den fulde sti til serveren (kursusmappen er forklaret i E01):
+1. Afslut sessionen (`/exit`), eller åbn et andet terminalvindue (så aktivér `.venv` igen, se E01). `claude mcp add` er en kommando til terminalen – ikke en prompt inde i Claude Code. Stå i projektmappen (fx `$HOME\lokalebooking`): serveren gemmes som standard kun for det projekt, du står i. Brug den fulde sti til serveren (kursusmappen er forklaret i E01):
    ```
    claude mcp add helligdage -- python C:/Kursus/SU-622/exercises/mcp-servers/helligdage.py
    ```
