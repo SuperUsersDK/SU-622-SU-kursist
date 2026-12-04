@@ -23,7 +23,11 @@ Verificeret mod code.claude.com/docs 2026-10-26.
 - Agenten forsøger at køre `pytest` direkte i stedet for `python -m pytest`, og det fejler, fordi `pytest` ikke er på PATH (især på Windows).
 - **Installation (del A):**
   - Terminalen er åbnet som "Windows PowerShell" (5.1) i stedet for "PowerShell" (7). `$PSVersionTable.PSVersion` afslører det.
-  - `claude` findes ikke lige efter installationen: terminalen er ikke genstartet (PATH).
+  - `claude` findes ikke lige efter installationen: terminalen er ikke genstartet (PATH). Hjælper en ny terminal ikke,
+    og `Test-Path "$env:USERPROFILE\.local\bin\claude.exe"` giver `True`, så står `%USERPROFILE%\.local\bin` ikke på
+    bruger-PATH (installeren ændrer den ikke, men skriver *Setup notes*). Kør PATH-linjerne i punkt 3 og åbn en ny
+    terminal. Står `claude` stadig ikke i `$env:PATH -split ';'`, så kører terminalen inde i en editor, der skal
+    lukkes og åbnes igen.
   - `'irm' is not recognized`: deltageren står i CMD, ikke PowerShell.
   - Claude Code åbner login i browseren i stedet for at bruge nøglen: `apiKeyHelper` mangler i `$env:USERPROFILE\.claude\settings.json`, eller maskinen er ikke klargjort (se `instructor/opsaetning.md`, "API-nøgler", trin 3).
   - *"Your apiKeyHelper script is failing"*: `C:\Kursus\SU-622\.env` mangler eller har stadig pladsholderen. `/status` viser hjælperens fejlbesked; ret `.env` uden at vise nøglen på skærmen.

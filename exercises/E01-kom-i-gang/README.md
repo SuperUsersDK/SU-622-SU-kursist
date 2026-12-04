@@ -32,6 +32,14 @@ Mangler mappen, så sig til – instruktøren hjælper.
    claude --version
    claude doctor
    ```
+   Siger terminalen, at `claude` ikke findes, så har installeren lagt `claude.exe` i `%USERPROFILE%\.local\bin`, men ikke
+   sat mappen på PATH (installeren skriver det under *Setup notes*). Sæt den selv – kun første gang:
+   ```powershell
+   $bin = "$env:USERPROFILE\.local\bin"
+   $sti = [Environment]::GetEnvironmentVariable('PATH', 'User')
+   if (($sti -split ';') -notcontains $bin) { [Environment]::SetEnvironmentVariable('PATH', "$sti;$bin", 'User') }
+   ```
+   Luk terminalen, åbn en ny, og kør `claude --version` igen.
 4. Start Claude Code:
    ```
    claude
