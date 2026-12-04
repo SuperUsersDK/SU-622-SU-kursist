@@ -19,11 +19,20 @@ Du oplever forskellen på en agent, der kun har koden at gå ud fra, og en agent
 
    Når du har dine noter, så rul ændringen tilbage: `git restore .` og `git clean -n` (tjek listen) efterfulgt af `git clean -f`, hvis listen kun indeholder filer agenten har lavet.
 4. Kør `/init` og lad Claude Code foreslå en `CLAUDE.md`. Læs forslaget kritisk.
-5. Redigér `CLAUDE.md`, så den er **kort** (højst ca. 60 linjer) og indeholder det, agenten ikke selv kan se i koden. Din instruktør fortæller dig projektets regler, eller du kan finde dem ved at læse `booking.py` grundigt. Tag mindst med:
+5. Redigér `CLAUDE.md`, så den er **kort** (højst ca. 60 linjer) og indeholder det, agenten ikke selv kan se i koden. Reglerne står ikke samlet nogen steder i koden (noget kan man regne ud af `booking.py` og `timeutil.py`, andet slet ikke), så her er dem – produktejerens regler for lokalebooking:
+   - Alle tider er lokal kontortid som *naive* `datetime` uden tidszone (se `timeutil.py`).
+   - Lokaler kan kun bookes på hverdage mellem 07:00 og 18:00 (konstanterne i `booking.py`).
+   - Reglerne i `BookingService` (`booking.py`) gælder altid. `lokalebooking/legacy/` bruges kun af Outlook-importen, og dens regler (kontortid 08:00–17:00, intet kapacitetstjek) er forældede – de må aldrig genbruges.
+   - `data/*.json` redigeres aldrig i hånden, og man afprøver ikke noget ved at køre `book` eller `cancel` mod dem – man skriver en test.
+   - Testene køres med `python -m pytest` (ikke `pytest`), med `.venv` aktiveret.
+
+   Din `CLAUDE.md` skal mindst indeholde:
    - Hvordan man kører CLI'en og testene
    - Regler for tid (tidszone, åbningstider, hverdage)
    - Hvad agenten ikke må gøre (fx redigere data-filerne i hånden)
-   - Hvilke regler der gælder, når to steder i koden siger noget forskelligt
+   - Hvilke regler der gælder, når to steder i koden siger noget forskelligt (`legacy/` mod `booking.py`)
+
+   Skriv dem i dine egne ord og så kort som muligt – listen ovenfor er råmaterialet, ikke facit.
 6. Valgfrit: Flyt indholdet til `AGENTS.md`, og lad `CLAUDE.md` kun indeholde linjen `@AGENTS.md`. Så kan andre agent-værktøjer bruge de samme instruktioner. (Claude Code læser kun `AGENTS.md` af sig selv, når der ikke findes en `CLAUDE.md` – derfor importen.)
 7. Kør `/clear` og giv **præcis samme opgave** som i punkt 2. Sammenlign med dine noter.
 8. Se din `CLAUDE.md` igennem med sidemanden (ca. 3 min): Hvilken linje skal *altid* overholdes og burde derfor være et hook eller en deny-regel (Modul 5 og 6)? Hvilken linje forklarer noget forvirrende i koden (fx `legacy/`), som det ville være bedre at rette eller dokumentere i koden, så linjen bliver overflødig? Hvad ville gå i en regel i `.claude/rules/` i stedet?

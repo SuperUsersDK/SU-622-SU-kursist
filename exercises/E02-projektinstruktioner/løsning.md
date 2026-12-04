@@ -39,7 +39,7 @@ CLI til booking af mødelokaler. Python 3.12+, kun standardbiblioteket (pytest t
 - `free`-kommandoen bruger `datetime.now(timezone.utc)` eller blander aware/naive datetimes – præcis det, reglen om naive lokal tid skal forhindre.
 
 ## Instruktørtips
-- De ikke-dokumenterede regler står i `instructor/plantede-fejl.md`. Giv dem mundtligt ("produktejeren fortæller…") til deltagere, der går i stå, eller lad dem selv finde åbningstiderne i `booking.py`.
+- Reglerne står i selve øvelsen (punkt 5, "produktejerens regler") – deltagerne har ikke adgang til `instructor/plantede-fejl.md`, og noget af det, der skal i `CLAUDE.md`, kan ikke læses ud af koden (at `legacy/` er forældet, og at `data/*.json` ikke redigeres i hånden). De står først i punkt 5, så de ikke påvirker første forsøg. Vil du have mere åbent, så fjern listen og giv reglerne mundtligt ("produktejeren fortæller…").
 - Saml 2–3 eksempler på "hvad gjorde agenten bedre i andet forsøg" i plenum.
 - Punkt 8 (hvor hører linjen hjemme?) dækker M2-målene "vælge mellem CLAUDE.md, AGENTS.md, regler og hooks" og "gøre
   kodebasen lettere at finde rundt i". Gode svar: "redigér aldrig `data/*.json`" → deny-regel på `Edit(data/**)`
