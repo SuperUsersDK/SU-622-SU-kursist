@@ -2,7 +2,7 @@
 
 Verificeret mod code.claude.com/docs 2026-10-26.
 
-Når en plan godkendes, tilbyder Claude Code "Yes, and use auto mode", "Yes, manually approve edits" og "No, keep planning". Ctrl+G åbner planen i editoren, så den kan rettes direkte. `/plan <opgave>` går direkte i plan mode.
+Når en plan godkendes, tilbyder Claude Code "Yes, and use auto mode", "Yes, manually approve edits" og en tredje mulighed, der holder dig i plan mode, så du kan skrive rettelser. Den hedder "Tell Claude what to change" i den version, deltagerne brugte på kursusmaskinen 2026-12-04 (versionsnummeret blev ikke noteret – tjek `claude --version`), og "No, keep planning" i dokumentationen – sig begge navne højt, hvis deltagerne leder efter den. Ctrl+G åbner planen i editoren, så den kan rettes direkte. `/plan <opgave>` går direkte i plan mode.
 
 ## Et godt resultat
 - `BookingService.find_available_rooms(start, end, attendees, equipment=None) -> list[Room]`:

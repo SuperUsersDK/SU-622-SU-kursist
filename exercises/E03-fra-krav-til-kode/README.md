@@ -22,7 +22,7 @@ Kravet er bevidst ikke helt præcist.
    - Hvad betyder "bedste bud"? (Forslag: mindste lokale, der er stort nok.)
    - Hvordan angives udstyr på kommandolinjen?
    - Hvad sker der, hvis intet lokale passer?
-3. Bed om planen. **Læs den kritisk**, før du godkender. Ret den mindst én gang, fx: del den i mindre skridt, kræv tests før CLI, eller fjern noget du ikke har bedt om. Du kan svare "No, keep planning" og skrive dine rettelser, eller trykke **Ctrl+G** for at redigere planen i din editor. Godkend med "Yes, manually approve edits", så du ser hver ændring.
+3. Bed om planen. **Læs den kritisk**, før du godkender. Ret den mindst én gang, fx: del den i mindre skridt, kræv tests før CLI, eller fjern noget du ikke har bedt om. Du kan vælge "Tell Claude what to change" (i nogle versioner "No, keep planning") og skrive dine rettelser, eller trykke **Ctrl+G** for at redigere planen i din editor. Godkend med "Yes, manually approve edits", så du ser hver ændring.
 4. Lad agenten implementere i små skridt:
    1. Logik i `BookingService` + tests
    2. *Valgfrit, hvis tiden rækker:* CLI-kommando (fx `find --date ... --start ... --end ... --attendees ... [--equipment screen]`)
