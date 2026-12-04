@@ -12,7 +12,7 @@ En kollega har bedt en agent tilføje en ny funktion til lokalebooking: **ugentl
 1. Sørg for ren `git status` i dit lokalebooking-projekt: commit dit arbejde fra E03–E09, også `.claude/` med hooket fra E09 (`git add -A` og `git commit -m "Mit arbejde fra dag 1 og 2"`) – ellers følger det med ind i PR'en og forsvinder, når du rydder op. Læg så "pull requesten" ind på en branch, så det ligner et rigtigt review. Branchen starter fra tagget `start` fra E01 – projektets udgangspunkt – fordi PR'en er lavet mod den version og ikke kan lægges ind oven på dine egne ændringer:
    ```
    git switch -c review-ugentlige-bookinger start
-   git apply --whitespace=nowarn <kursusmappe>/exercises/E10-review/pr-ugentlige-bookinger.patch
+   git apply --whitespace=nowarn C:/Kursus/SU-622/exercises/E10-review/pr-ugentlige-bookinger.patch
    git add lokalebooking tests
    git commit -m "Tilføj ugentlige bookinger (AI-genereret)"
    ```

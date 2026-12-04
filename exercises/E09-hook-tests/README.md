@@ -28,7 +28,7 @@ Hooket skal:
    PowerShell:
    ```powershell
    New-Item -ItemType Directory -Force .claude/hooks
-   Copy-Item <kursusmappe>/exercises/E09-hook-tests/run_tests.py .claude/hooks/
+   Copy-Item C:\Kursus\SU-622\exercises/E09-hook-tests/run_tests.py .claude/hooks/
    ```
    macOS/Linux:
    ```bash

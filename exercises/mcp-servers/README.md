@@ -19,10 +19,10 @@ der starter serveren.
 
 ```
 # ufarlig server (E06)
-claude mcp add helligdage -- python <kursusmappe>/exercises/mcp-servers/helligdage.py
+claude mcp add helligdage -- python C:/Kursus/SU-622/exercises/mcp-servers/helligdage.py
 
 # upålidelig server (T3/E07) – kun i øvelsesprojektet med falske secrets
-claude mcp add vejr -- python <kursusmappe>/exercises/mcp-servers/vejr.py
+claude mcp add vejr -- python C:/Kursus/SU-622/exercises/mcp-servers/vejr.py
 
 claude mcp list          # se registrerede servere
 /mcp                     # status og værktøjer inde i en session

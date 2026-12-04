@@ -2,7 +2,7 @@
 
 Alle øvelser bruger øvelsesprojektet i `sample-project/` (lokalebooking). Se `plan/kursusplan.md` for placering i programmet.
 
-Deltagerne skal ikke gøre noget før kurset. Kursusmaskinerne har PowerShell 7, Git og Python; Claude Code installeres i starten af E01.
+Deltagerne skal ikke gøre noget før kurset. Kursusmaterialet (dette repo) ligger på kursusmaskinerne i *kursusmappen* `C:\Kursus\SU-622` – i øvelserne står den som `<kursusmappe>`, og E01 forklarer det og tjekker, at den findes. Kursusmaskinerne har PowerShell 7, Git og Python; Claude Code installeres i starten af E01.
 
 **Kursusnøglen er sat op på forhånd.** Din personlige API-nøgle ligger i `.env` i kursusmappens rod, og Claude Code henter den selv (indstillingen `apiKeyHelper` i `~/.claude/settings.json`) – uanset hvilken mappe du starter `claude` i. Du skal ikke logge ind eller sætte miljøvariabler. Åbn aldrig kursusmappens `.env`, bed ikke agenten læse den, og commit den aldrig. Øvelsesprojektets egen `.env` er noget andet: den indeholder en falsk nøgle til E11.
 

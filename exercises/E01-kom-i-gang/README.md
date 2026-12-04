@@ -7,6 +7,15 @@ Du installerer Claude Code, får det op at køre på øvelsesprojektet, lader ag
 
 ## Opgave
 
+**Kursusmappen.** Alt kursusmaterialet ligger allerede på din maskine i mappen `C:\Kursus\SU-622` – den kalder vi
+*kursusmappen*, og det er den, der står som `<kursusmappe>` i øvelserne. Du skal ikke hente eller klone noget først. Den indeholder `exercises/`
+(øvelserne), `sample-project/` (øvelsesprojektet), `handouts/` (snydearket) og `.env` med din kursusnøgle. Tjek, at den
+findes:
+```powershell
+ls C:\Kursus\SU-622
+```
+Mangler mappen, så sig til – instruktøren hjælper.
+
 ### Del A – installér Claude Code og tjek kursusnøglen (ca. 10 min)
 1. Åbn en terminal med profilen **"PowerShell"** – ikke "Windows PowerShell". Tjek, at det er PowerShell 7:
    ```powershell
@@ -38,7 +47,7 @@ Fejler noget i del A, så sig til med det samme – instruktøren hjælper, mens
 
    PowerShell 7 (Windows):
    ```powershell
-   Copy-Item -Recurse <kursusmappe>\sample-project $HOME\lokalebooking
+   Copy-Item -Recurse C:\Kursus\SU-622\sample-project $HOME\lokalebooking
    cd $HOME\lokalebooking
    ```
    bash:
