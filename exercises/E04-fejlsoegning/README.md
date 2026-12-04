@@ -14,7 +14,7 @@ Du styrer selv en disciplineret fejlsøgning med agenten – reproducér, forst�
 Find årsagen til sag #4711, og ret den, så du kan **bevise**, at den er rettet.
 
 Rammer:
-- Start fra en ren `git status`, så du altid kan komme tilbage.
+- Sørg for, at `git status` er ren – commit dit arbejde fra E03 først. Så viser `git diff` kun, hvad agenten ændrer, og du kan fortryde det med `git restore .` (og `git clean -n` for nye filer).
 - Agenten må ikke rette koden, før der findes en test, der fejler af den rigtige grund. Brug gerne manual mode (`claude --permission-mode default`), så du kan afvise en rettelse, der kommer for tidligt.
 - Afprøv ikke fejlen ved at booke mod `data/bookings.json` – reproducér den med en test, der bruger `service`-fixturen fra `tests/conftest.py`.
 - Sagen nævner ét tilfælde. Overvej selv, hvilke andre måder to tidsintervaller kan overlappe på – og hvilke der skal være tilladt.

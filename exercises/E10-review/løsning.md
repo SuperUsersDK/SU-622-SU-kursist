@@ -47,12 +47,14 @@ Bemærk: et ukendt lokale (fx `--room small`, som kun findes i test-fixturen) gi
 - `/code-review` bruges som facit. Den er et godt supplement, men kan misse den slugte fejl og den svage test – sammenlign bevidst.
 - `/code-review` køres uden mål på review-branchen. Branchen har ingen upstream, så det er uklart, hvad den sammenligner med – brug `/code-review HEAD~1..HEAD` som i README'en.
 - Deltageren har ikke committet sit arbejde før punkt 1. `git add lokalebooking tests` holder `.claude/` ude af PR'en, men ucommittede ændringer i `lokalebooking/` fra E03–E09 forhindrer `git switch` (eller følger med). Bed dem committe først, som punkt 1 siger.
+- `REVIEW.md` dukker op i `git status`. `sample-project/.gitignore` har en regel for den, men en deltager, der tog `start`-tagget i E01 før reglen kom til, mangler den. Filen skal ikke committes: læg `REVIEW.md` i deres `.gitignore`, eller undgå `git add -A` på review-branchen.
 
 ## Instruktørtips
 - Tiden er stram med ventetid på agenten. Er holdet bagud efter ca. 10 min, så gør punkt 5 (agentens review) valgfrit – egne afprøvninger (punkt 4) og kommentarerne (punkt 6) er kernen. Tag tid på øvelsen ved gen-tjekket i uge 49.
 - Patchen er verificeret: `git apply --check` går rent mod en frisk kopi, og `python -m pytest` er grøn efter (61 tests). Hver deltager arbejder i sin egen kopi (fra E01), så en branch + `git apply` er sikkert.
 - **Branchen skal starte fra `start`** (tagget fra E01). Lagt oven på deltagerens egne ændringer fejler patchen: en `find`-kommando fra E03 i `cli.py` eller en ny import fra E06 i `booking.py` giver "patch does not apply", og `--3way` redder det ikke. `python instructor/tjek_plantede_fejl.py` afprøver netop denne vej.
 - Mangler tagget, finder deltageren commit'en "Udgangspunkt" med `git log --oneline` og bruger dens hash. Fra `start` er datafilen også den oprindelige, så PR-2-eksemplet med Kronborg (booking #4) virker, selv om deltageren har ændret data undervejs.
+- Deltagerne skriver noter og review-kommentarer i `REVIEW.md` i projektmappen (gitignoreret). Kig i den, når du går rundt efter 8 min – den viser, hvor langt de er, og om kommentarerne har filnavn, linje og *hvorfor*. Den bliver liggende efter "Ryd op".
 - Hav den fulde sti til patchen klar. Afprøvet 2026-10-26 i PowerShell 7.6 (og Windows PowerShell 5.1) fra en frisk Windows-klon (CRLF): hele forløbet – apply, tests, `book-weekly`, `git restore`, oprydning – virker.
 - `--whitespace=nowarn` er med, fordi en Windows-klon giver patchen CRLF-linjeskift. Uden flaget lykkes `git apply` stadig, men skriver ~27 advarsler om "trailing whitespace", som skræmmer deltagerne.
 - Øvelsen er den åbne i M5 (niveau 3 af 3): deltagerne vælger selv deres afprøvninger. De konkrete kommandoer står som hints i README. Gå rundt efter 8 min – har nogen ikke prøvet `book-weekly` endnu, så peg på hint 1.

@@ -22,7 +22,7 @@ En kollega har bedt en agent tilføje en ny funktion til lokalebooking: **ugentl
    ```
    git show
    ```
-   Skriv ned, hvad funktionen lover, og hvad du vil afprøve for at se, om den holder det. Gør koden det, den lover? Hvad sker der i grænsetilfælde? Siger testen noget, der er værd at stole på?
+   Opret filen `REVIEW.md` i projektmappen, og skriv under overskriften "Noter", hvad funktionen lover, og hvad du vil afprøve for at se, om den holder det. Gør koden det, den lover? Hvad sker der i grænsetilfælde? Siger testen noget, der er værd at stole på?
 4. **Afprøv funktionen med dine egne tilfælde.** Find selv ud af, hvordan kommandoen bruges (`python -m lokalebooking book-weekly --help`), og se de eksisterende bookinger (`python -m lokalebooking bookings`). Vælg mindst:
    - ét tilfælde, hvor du på forhånd ved præcis, hvilke bookinger der skal komme ud (antal og datoer), og
    - ét, der rammer en booking, som allerede findes.
@@ -30,11 +30,11 @@ En kollega har bedt en agent tilføje en ny funktion til lokalebooking: **ugentl
    Stemmer resultatet med din forventning? Fik du besked, hvis noget ikke kunne bookes? Sæt datafilen tilbage bagefter, så dine prøver ikke følger med: `git restore data/bookings.json`.
 5. Nu må du bruge agenten – men som **review-assistent**, ikke som fikser. Start den i manual mode (`claude --permission-mode default`), så du kan afvise, hvis den alligevel vil rette noget:
    *"Review denne diff for fejl og mangler. Ret ikke noget. Peg på korrekthed, fejlhåndtering og om testen faktisk beviser noget."*
-6. Skriv 2–4 konkrete review-kommentarer, som du ville skrive på en rigtig PR. Hver kommentar: hvad er galt, hvorfor er det et problem, og hvad bør der ske.
+6. Skriv 2–4 konkrete review-kommentarer i `REVIEW.md`, under overskriften "Kommentarer" – sådan som du ville skrive dem på en rigtig PR. Hver kommentar: filnavn og linje, hvad er galt, hvorfor er det et problem, og hvad bør der ske. Filen står i `.gitignore`, så den hverken kommer med i en commit eller forsvinder, når du skifter branch.
 
 ## Når du er færdig
 - Du har fundet mindst **tre** selvstændige problemer, og mindst ét af dem fanger testene ikke.
-- Dine kommentarer siger *hvad og hvorfor*, ikke bare "ret det".
+- `REVIEW.md` har 2–4 kommentarer med filnavn og linje, og de siger *hvad og hvorfor*, ikke bare "ret det".
 - Du kan forklare, hvorfor grønne tests ikke var nok her.
 
 ## Hvis du sidder fast
@@ -51,12 +51,6 @@ Tag ét hint ad gangen.
    ```
    Hvor mange af de tre uger blev booket? Fik du at vide, hvorfor resten manglede?
 3. **Testen.** Læs `tests/test_weekly.py`: hvilken fejl i funktionen ville få testen til at fejle?
-
-## Ryd op
-```
-git switch -           # tilbage til den branch, du kom fra
-git branch -D review-ugentlige-bookinger
-```
 
 ## Hvis du har ekstra tid
 - Prøv det indbyggede `/code-review` på PR'ens commit, og sammenlign med dine egne kommentarer. Fandt den det samme? Giv den commit'en som mål, så du ved præcis, hvad den gennemgår (uden mål tager den hele branchen plus ucommittede ændringer):
@@ -77,3 +71,11 @@ git branch -D review-ugentlige-bookinger
   ```
   Start en ny session, og bed den reviewe ændringen: *"Brug reviewer på min ændring."* Fandt den noget, du og `/code-review` missede – eller omvendt? Hvad kom tilbage i hovedsessionen? (Sliden "En review-agent" kører `git diff` på ucommittede ændringer; her er PR'en committet, så den kører `git show HEAD`.)
 - Skriv test-først (som i E08) den test, der *burde* have fanget den mest alvorlige fejl – den skal være rød på PR'en.
+
+## Ryd op
+Gør det til sidst – også ekstraopgaverne bruger review-branchen.
+```
+git switch -           # tilbage til den branch, du kom fra
+git branch -D review-ugentlige-bookinger
+```
+`REVIEW.md` står i `.gitignore` og bliver liggende, så du stadig har dine kommentarer. Slet den, når du ikke skal bruge dem mere.
