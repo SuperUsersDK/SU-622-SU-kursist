@@ -199,10 +199,12 @@ NEWER_COMMANDS = {
 
 
 def main(argv: list[str] | None = None) -> int:
-    # On Windows a piped stdout defaults to the ANSI code page (cp1252), so æøå
-    # would reach Claude Code and other tools garbled. Always write UTF-8.
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
+    # On Windows a piped stdout/stderr defaults to the ANSI code page (cp1252), so æøå
+    # in output and error messages would reach Claude Code and other tools garbled.
+    # Always write UTF-8.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     args = build_parser().parse_args(argv)
     storage = Storage()
     service = BookingService(storage)

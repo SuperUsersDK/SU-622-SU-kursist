@@ -5,7 +5,9 @@ lokalebooking is a command-line tool used by about 60 people at the office and b
 ```
 cli.py              argparse, printing – no business rules
 booking.py          BookingService: rooms, bookings and the booking rules
-storage.py          JSON files in data/ (rooms, bookings, people)
+models.py           dataclasses: Room, Booking, Person, MenuItem, CateringOrder
+catering.py         catering orders for bookings (menu, orders, prices)
+storage.py          JSON files in data/ (rooms, bookings, people, menu, catering orders)
 directory.py        staff directory: organizer -> department and email
 reports.py          utilization reports for Facilities
 calendar_export.py  iCalendar (.ics) export

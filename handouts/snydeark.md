@@ -43,7 +43,7 @@ claude doctor                                     # når noget ikke virker
 
 På Windows kører Claude Code ofte kommandoer i PowerShell, som har sine egne regler (`PowerShell(...)`) – skriv derfor
 hver regel for begge. En `Bash(...)`-deny-regel slår PowerShell-værktøjet fra, medmindre der også står en
-`PowerShell(...)`-regel i settings. Husk: regler matcher det, Claude Code kan *se* i en kommando. Et script, der selv åbner en fil, ser reglen ikke.
+`PowerShell(...)`-regel i settings. Husk: regler matcher det, Claude Code kan *se* i en kommando.
 Rigtige secrets skal ligge, hvor agenten ikke kan nå dem. Sandboxen (`"sandbox": {"enabled": true}`) virker på
 macOS, Linux og WSL2 – ikke på native Windows.
 Tjek JSON'en efter hver ændring: `python -m json.tool .claude/settings.json` – en syntaksfejl (også en `//`-kommentar)
@@ -262,15 +262,9 @@ Læs en MCP-server, et plugin eller et hook, før du installerer det: tool-outpu
 
 ## Hooks
 
-`.claude/settings.json`:
-
-```json
-{ "hooks": { "PostToolUse": [{
-    "matcher": "Edit|Write",
-    "hooks": [{ "type": "command",
-                "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run_tests.py\"" }]
-}]}}
-```
+Hooks står i `.claude/settings.json` under `"hooks"`, grupperet efter hændelse (fx `PreToolUse` og `PostToolUse`). Slå
+formatet op på code.claude.com/docs/en/hooks. Når du har lavet E09, står den færdige konfiguration nederst under
+»Efter øvelserne«.
 
 | Exit-kode | Hvad sker der |
 |---|---|
@@ -307,3 +301,21 @@ Grønne tests er ikke nok: læs diffen, prøv grænsetilfælde, og spørg om tes
 1. **Kontekst og krav:** agenten ved kun det, den får. Plan før kode. Små, verificerbare skridt.
 2. **Feedback-loops:** tests, Git og hooks. Review AI-kode skarpt.
 3. **Sikker brug:** permissions bevidst, secrets i lag – og ansvaret for koden er stadig dit.
+
+## Efter øvelserne
+
+Læs først dette afsnit, når du har lavet E09 og E11 – det er facit til de to øvelsers pointer.
+
+**E09 – hooket, der kører testene** (`.claude/settings.json`):
+
+```json
+{ "hooks": { "PostToolUse": [{
+    "matcher": "Edit|Write",
+    "hooks": [{ "type": "command",
+                "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run_tests.py\"" }]
+}]}}
+```
+
+**E11 – hvad en deny-regel ikke kan se:** en regel på `Read(./.env)` stopper Read-værktøjet og genkendte filkommandoer som
+`cat`, men ikke et script, der selv åbner filen (fx `python -c "print(open('.env').read())"`). Regler matcher det, Claude Code
+kan *se* i en kommando. Derfor: rigtige secrets skal ligge, hvor agenten ikke kan nå dem.
