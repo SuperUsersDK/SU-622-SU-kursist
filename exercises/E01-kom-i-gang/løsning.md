@@ -1,6 +1,6 @@
 # E01 – Løsningsforslag og instruktørnoter
 
-Verificeret mod code.claude.com/docs 2026-10-26.
+Verificeret mod code.claude.com/docs 2026-10-26. Login med single sign-on (del A, punkt 4) er gennemgået mod code.claude.com/docs/en/authentication og /costs 2026-12-07, men ikke afprøvet med en rigtig SSO-bruger på en kursusmaskine – se `instructor/opsaetning.md`, "Login og licenser".
 
 ## Et godt resultat
 - Forklaringen i punkt 7 nævner lagene (`cli.py` → `BookingService` i `booking.py` → `Storage`), de øvrige moduler (rapporter, kalendereksport, forplejning, medarbejderregister) og `legacy/`-importen, og at testene køres med `python -m pytest`. Bedre endnu, hvis agenten har fundet `docs/architecture.md`.
@@ -29,9 +29,11 @@ Verificeret mod code.claude.com/docs 2026-10-26.
     terminal. Står `claude` stadig ikke i `$env:PATH -split ';'`, så kører terminalen inde i en editor, der skal
     lukkes og åbnes igen.
   - `'irm' is not recognized`: deltageren står i CMD, ikke PowerShell.
-  - Claude Code åbner login i browseren i stedet for at bruge nøglen: `apiKeyHelper` mangler i `$env:USERPROFILE\.claude\settings.json`, eller maskinen er ikke klargjort (se `instructor/opsaetning.md`, "API-nøgler", trin 3).
-  - *"Your apiKeyHelper script is failing"*: `C:\Kursus\SU-622\.env` mangler eller har stadig pladsholderen. `/status` viser hjælperens fejlbesked; ret `.env` uden at vise nøglen på skærmen.
-  - Fejl 401: nøglen er udløbet eller forkert – eller en gammel `ANTHROPIC_API_KEY` er sat og vinder over `apiKeyHelper` (`Get-ChildItem Env:ANTHROPIC*`). Udløbne nøgler kan ikke genaktiveres – opret en ny og skriv den i `C:\Kursus\SU-622\.env`.
+  - **Login (single sign-on):** browseren åbner ikke, eller siden hænger. Tryk `c` i terminalen for at kopiere login-adressen og åbn den selv; indsæt koden i terminalen, hvis den beder om det. Hjælper det ikke, så blokerer en proxy eller firewall `claude.ai` eller jeres identity provider (se `instructor/opsaetning.md`, "Hvis installationen fejler").
+  - Login lykkes, men Claude Code melder, at kontoen ikke har adgang: deltagerens sæde er ikke tildelt, ikke accepteret, eller sædetypen giver ikke Claude Code. Instruktøren tjekker i organisationens admin-indstillinger (`instructor/opsaetning.md`, "Login og licenser").
+  - Deltageren er logget ind med en privat konto i stedet for arbejdskontoen, fordi browseren allerede havde en anden session. Skriv `/logout`, og log ind igen i et privat vindue (kopiér adressen med `c`).
+  - **`/status` viser en API-nøgle i stedet for login:** maskinen har rester fra en tidligere opsætning. En API-nøgle vinder over login (dokumentationen, "Authentication precedence": `ANTHROPIC_API_KEY` og `apiKeyHelper` kommer før login fra `/login`). Tjek `Get-ChildItem Env:ANTHROPIC*` og `apiKeyHelper` i `$env:USERPROFILE\.claude\settings.json`, fjern dem, og start en ny terminal.
+  - *"You've hit your session limit"* (eller *weekly limit*) allerede i E01: sædets grænse er brugt, ofte fordi deltageren har brugt Claude til andet i dag eller i denne uge. Grænsen er pr. sæde og deles på tværs af modeller – at skifte model hjælper ikke. Sæt deltageren sammen med en sidemand, til grænsen nulstilles, eller bed om flere credits (`instructor/opsaetning.md`, "Kapacitet").
   - Firma-proxy eller antivirus blokerer installeren eller login – se `instructor/opsaetning.md`, "Hvis installationen fejler".
 - `No module named pytest`: deltageren har sprunget det virtuelle environment over, eller står i en ny terminal, hvor det ikke er aktiveret.
   Kør `.venv\Scripts\Activate.ps1` i projektmappen (prompten viser `(.venv)`); mangler `.venv`, så lav det og kør
@@ -43,6 +45,9 @@ Verificeret mod code.claude.com/docs 2026-10-26.
 
 ## Instruktørtips
 - Del A tager ca. 10 min. Gå rundt i den fase – det er her, deltagere går i stå. Er nogen stadig ikke kørende efter 15 min, så sæt dem sammen med en sidemand og løs det i pausen.
+- Login med single sign-on er den nye risiko i del A: alle logger ind samtidig mod jeres identity provider, nogle skal bruge MFA, og nogle har aldrig brugt Claude med arbejdskontoen. Sæt en hjælper til de første 15 min, og bed om, at alle har deres MFA-metode ved hånden.
+- Brug `/status` som fælles tjek: alle skal kunne læse deres login-metode op. Står der noget andet end organisationens licens, så er det en fejl i opsætningen, ikke hos deltageren.
+- Husk ved dagens og kursets slutning at minde om `/logout` og at logge ud af browseren.
 - Brug punkt 7 til at vise, at agenten **læser** sig til forståelse: den kender ikke projektet på forhånd.
 - Plan mode i punkt 8 er en forsmag på M3. Hold det kort.
 - Hvis nogen er færdige tidligt, så lad dem sammenligne svaret fra punkt 7 med `README.md`: hvad fandt agenten, som ikke står i README?

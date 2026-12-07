@@ -4,7 +4,7 @@ Alle øvelser bruger øvelsesprojektet i `sample-project/` (lokalebooking). Se `
 
 Deltagerne skal ikke gøre noget før kurset. Kursusmaterialet (dette repo) ligger på kursusmaskinerne i *kursusmappen* `C:\Kursus\SU-622` – i øvelserne står den som `<kursusmappe>`, og E01 forklarer det og tjekker, at den findes. Kursusmaskinerne har PowerShell 7, Git og Python; Claude Code installeres i starten af E01.
 
-**Kursusnøglen er sat op på forhånd.** Din personlige API-nøgle ligger i `.env` i kursusmappens rod, og Claude Code henter den selv (indstillingen `apiKeyHelper` i `~/.claude/settings.json`) – uanset hvilken mappe du starter `claude` i. Du skal ikke logge ind eller sætte miljøvariabler. Åbn aldrig kursusmappens `.env`, bed ikke agenten læse den, og commit den aldrig. Øvelsesprojektets egen `.env` er noget andet: den indeholder en falsk nøgle til E11.
+**Du logger ind med din egen licens.** I E01 starter du Claude Code og logger ind i browseren med din arbejdskonto via single sign-on. Der er ingen delt nøgle og ingen `.env` at sætte op. Forbruget tæller på dit eget sæde, så brug ikke Claude til andet, mens kurset kører. Når kurset er slut, skriver du `/logout` i Claude Code og logger ud af din konto i browseren. Øvelsesprojektets egen `.env` er noget andet: den indeholder en falsk nøgle til E11.
 
 Øvelserne starter Claude Code i manual mode (`claude --permission-mode default`), så deltagerne ser godkendelserne. Fra v2.1.283 starter interaktive sessioner ellers i auto mode. Bruger en øvelse bevidst en anden mode (E03: plan mode; E05 og E11 punkt 7: accept edits), står det i øvelsen. Verificeret 2026-11-19 mod code.claude.com/docs/en/permission-modes.
 

@@ -15,7 +15,9 @@ claude doctor                                     # når noget ikke virker
 
 | I sessionen | Hvad det gør |
 |---|---|
-| `/status` | konto, model og version |
+| `/status` | konto, login-metode, model og version |
+| `/login` | log ind igen (single sign-on i browseren) |
+| `/logout` | log ud – gør det, når kurset er slut |
 | `/help` | kommandoer |
 | `/model` | vælg model |
 | `/exit` | afslut |

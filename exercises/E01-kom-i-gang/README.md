@@ -9,14 +9,13 @@ Du installerer Claude Code, får det op at køre på øvelsesprojektet, lader ag
 
 **Kursusmappen.** Alt kursusmaterialet ligger allerede på din maskine i mappen `C:\Kursus\SU-622` – den kalder vi
 *kursusmappen*, og det er den, der står som `<kursusmappe>` i øvelserne. Du skal ikke hente eller klone noget først. Den indeholder `exercises/`
-(øvelserne), `sample-project/` (øvelsesprojektet), `handouts/` (snydearket) og `.env` med din kursusnøgle. Tjek, at den
-findes:
+(øvelserne), `sample-project/` (øvelsesprojektet) og `handouts/` (snydearket). Tjek, at den findes:
 ```powershell
 ls C:\Kursus\SU-622
 ```
 Mangler mappen, så sig til – instruktøren hjælper.
 
-### Del A – installér Claude Code og tjek kursusnøglen (ca. 10 min)
+### Del A – installér Claude Code og log ind (ca. 10 min)
 1. Åbn en terminal med profilen **"PowerShell"** – ikke "Windows PowerShell". Tjek, at det er PowerShell 7:
    ```powershell
    $PSVersionTable.PSVersion
@@ -44,9 +43,9 @@ Mangler mappen, så sig til – instruktøren hjælper.
    ```
    claude
    ```
-   (Her er arbejdsformen ligegyldig – du starter kun for at tjekke nøglen. Fra punkt 6 starter vi i manual mode.)
-   Instruktøren har lagt en personlig **kursusnøgle** (API-nøgle) på din maskine: den ligger i `.env` i kursusmappen, og Claude Code henter den selv via indstillingen `apiKeyHelper`. Du skal ikke logge ind. Skriv `/status` og tjek, at nøglen kommer fra `apiKeyHelper`. Afslut med `/exit`.
-   Nøglen gælder kun under kurset: den udløber af sig selv og slettes bagefter. Åbn ikke kursusmappens `.env`, vis den ikke på skærmen, og del eller commit den aldrig.
+   (Her er arbejdsformen ligegyldig – du starter kun for at logge ind. Fra punkt 6 starter vi i manual mode.)
+   Første gang åbner Claude Code en browser. **Log ind med din egen arbejdskonto via single sign-on** – på samme måde som, når du logger ind på jeres andre firmasystemer – og godkend adgangen. Åbner browseren ikke af sig selv, så tryk `c` i terminalen for at kopiere login-adressen, åbn den i browseren, og indsæt koden i terminalen, hvis den beder om det. Når terminalen siger, at du er logget ind, så skriv `/status` og tjek, at login-metoden er din organisations licens – ikke en API-nøgle. Afslut med `/exit`.
+   Du bruger din egen licens, så forbruget tæller på dit eget sæde. Brug derfor ikke Claude til andet arbejde, mens kurset kører. Når kurset er slut, skriver du `/logout` i Claude Code og logger også ud af din konto i browseren – maskinen er ikke din.
 
 Fejler noget i del A, så sig til med det samme – instruktøren hjælper, mens resten går videre.
 
@@ -109,7 +108,7 @@ Fejler noget i del A, så sig til med det samme – instruktøren hjælper, mens
 12. Se tilbage på punkt 9–10 med agent-loopet fra sliden (forstå → handle → kontrollere): hvad gjorde agenten i hvert trin? Kørte den selv testene for at kontrollere sig selv – eller stoppede den, da den *troede*, den var færdig?
 
 ## Når du er færdig
-- `claude --version` og `claude doctor` virker, og `/status` viser, at kursusnøglen (fra `apiKeyHelper`) er i brug.
+- `claude --version` og `claude doctor` virker, og du er logget ind med din organisations licens (`/status` viser login-metoden – ikke en API-nøgle).
 - `python -m lokalebooking rooms --min-capacity 8` viser kun Kronborg, Rosenborg og Amalienborg.
 - `python -m pytest` er grøn, og der er en ny test for filteret.
 - Du har set mindst én permission prompt og taget bevidst stilling til den.
