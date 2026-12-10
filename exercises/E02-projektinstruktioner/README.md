@@ -25,12 +25,20 @@ Du oplever forskellen på en agent, der kun har koden at gå ud fra, og en agent
    - Lokaler kan kun bookes på hverdage mellem 07:00 og 18:00.
    - Reglerne i `BookingService` gælder altid. `lokalebooking/legacy/` bruges kun af Outlook-importen, og dens regler (kontortid 08:00–17:00, intet kapacitetstjek) er forældede – de må aldrig genbruges.
    - `data/*.json` redigeres aldrig i hånden, og man afprøver ikke noget ved at køre `book` eller `cancel` mod dem – man skriver en test.
-6. Valgfrit: Flyt indholdet til `AGENTS.md`, og lad `CLAUDE.md` kun indeholde linjen `@AGENTS.md`. Så kan andre agent-værktøjer bruge de samme instruktioner. (Claude Code læser kun `AGENTS.md` af sig selv, når der ikke findes en `CLAUDE.md` – derfor importen.)
+
+   Ret filen i editoren, eller bed agenten om det – men bestem selv, hvad der skal stå. Et eksempel kunne være: *"Skær CLAUDE.md ned til højst 60 linjer. Fjern det, man kan læse direkte i koden, og tilføj vores regler: tests køres med `python -m pytest`, alle tider er naive lokale datetimes, og der bookes kun på hverdage 07–18."* Skriv din egen – det her er bare et eksempel, og det mangler reglerne om `legacy/` og `data/*.json`.
+6. Valgfrit: Flyt indholdet til `AGENTS.md`, og lad `CLAUDE.md` kun indeholde linjen `@AGENTS.md` – selv eller fx med *"Flyt indholdet af CLAUDE.md til AGENTS.md, og lad CLAUDE.md kun indeholde linjen `@AGENTS.md`."* Så kan andre agent-værktøjer bruge de samme instruktioner. (Claude Code læser kun `AGENTS.md` af sig selv, når der ikke findes en `CLAUDE.md` – derfor importen.)
 7. Kør `/clear` og giv **præcis samme opgave** som i punkt 2. Sammenlign med dine noter.
 8. Se din `CLAUDE.md` igennem med sidemanden (ca. 3 min): Hvilken linje skal *altid* overholdes og burde derfor være et hook eller en deny-regel (Modul 5 og 6)? Hvilken linje forklarer noget forvirrende i koden (fx `legacy/`), som det ville være bedre at rette eller dokumentere i koden, så linjen bliver overflødig? Hvad ville gå i en regel i `.claude/rules/` i stedet?
 9. Commit `CLAUDE.md` (og evt. `AGENTS.md`) – men ikke `free`-kommandoen, medmindre den er god. Slå auto memory til igen i `/memory`.
 
 ## Når du er færdig
+- **Kør tjekket – det siger ja eller nej, uanset hvordan du promptede.** Fra projektmappen (`cd $HOME\lokalebooking`):
+  ```
+  python "C:\Kursus\SU-622\exercises\E02-projektinstruktioner\tjek\tjek_e02.py"
+  # macOS/Linux: python <kursusmappe>/exercises/E02-projektinstruktioner/tjek/tjek_e02.py
+  ```
+  Det læser din `CLAUDE.md` (og filer, den importerer med `@`) og tjekker længden, testkommandoen og reglen om hverdage 07–18. Linjerne under "Husk" er de andre krav fra punkt 5 og 9 – formuler dem, som du vil; tjekket leder kun efter nøgleord. Om agenten blev bedre i andet forsøg, kan kun du vurdere.
 - Der ligger en `CLAUDE.md` i roden af projektet på højst ca. 60 linjer.
 - Den indeholder testkommandoen og reglen om åbningstider/hverdage.
 - Du har peget på mindst én linje, der hellere skulle være et hook, en deny-regel eller en rettelse i koden.
@@ -38,5 +46,5 @@ Du oplever forskellen på en agent, der kun har koden at gå ud fra, og en agent
 
 ## Hvis du har ekstra tid
 - Kør `/memory` og `/context` og se, hvilke instruktionsfiler der er indlæst i sessionen, og hvor meget af kontekstvinduet de fylder.
-- Flyt det, der kun gælder testene, fra `CLAUDE.md` til `.claude/rules/tests.md` med `paths:` sat til `"tests/**/*.py"` i frontmatter. Start en ny session, bed agenten læse en testfil, og se om den kender reglen. Hvad sker der, hvis den aldrig rører en testfil?
+- Flyt det, der kun gælder testene, fra `CLAUDE.md` til `.claude/rules/tests.md` med `paths:` sat til `"tests/**/*.py"` i frontmatter. Start en ny session, bed agenten læse en testfil, fx *"Læs tests/test_booking.py, og fortæl mig, hvilke regler der gælder, når man skriver tests i dette projekt."*, og se om den kender reglen. Hvad sker der, hvis den aldrig rører en testfil?
 - Prøv at lægge en personlig præference (fx "svar på dansk") i din bruger-CLAUDE.md i stedet for projektets, og overvej hvorfor den hører hjemme dér.

@@ -41,6 +41,12 @@ Mange deltagere når det hele på 15–20 min, fordi rettelsen er én linje; tid
 ## Ekstraopgaven (BUG-2)
 `create_booking` bruger `attendees >= room.capacity`. Skal være `attendees > room.capacity`. Test: 6 deltagere i Frederiksborg (6 pladser) skal lykkes, 7 skal afvises.
 
+## Tjekket (`tjek/tjek_e04.py`)
+Deltagerne kører tjekket til sidst (se README). Det bygger sine egne data (Kronborg 09:00–11:00, som i sagen) og afprøver otte tilfælde direkte mod `create_booking()`: fire overlap-former, præcis samme tid og tre tilladte (rører kun forfra og bagfra, samme tid i et andet lokale). Det er derfor uafhængigt af, hvordan deltageren promptede, og af hvilke tests agenten skrev.
+- Fanger: manglende rettelse, en rettelse der kun dækker sagens tilfælde, og en for bred rettelse (`<=`).
+- Fanger **ikke**: om deltageren har *set* testen fejle først, eller om diffen er forstået. Det er "Husk"-linjerne (regressionstest tilføjet, eksisterende tests urørte, commit nævner #4711) og dit spørgsmål i gennemgangen.
+- `instructor/tjek_oevelsestjek.py` beviser, at tjekket fejler på det uændrede projekt og på en for bred rettelse, og består på den rigtige.
+
 ## Typiske fejl
 - **Agenten retter med det samme** uden at reproducere – den åbne form gør det mere sandsynligt end før. Spørg: "Hvordan ved du, at det var fejlen? Har du set testen fejle?" Lad deltageren `git restore` og starte med testen. Manual mode gør det let at afvise rettelsen.
 - **Testen fejler af den forkerte grund** (importfejl, forkert `room_id`, forkert fixture), og deltageren tror, den reproducerer fejlen. Spørg, hvad fejlbeskeden siger.
@@ -56,5 +62,5 @@ Mange deltagere når det hele på 15–20 min, fordi rettelsen er én linje; tid
 - Gå rundt efter 5 min: hvem har en fejlende test? Dem, der allerede har en rettelse uden test, er dem, du skal hjælpe først.
 - Tegn de fire overlap-situationer på tavlen (før/inden i, omslutter, inden i, inden i/efter), når de første når til årsagen.
 - Hvis nogen allerede fandt fejlen i E03: lad dem tage ekstraopgaven direkte (uden hints).
-  Vil de hellere opleve fejlsøgningen: `git stash -u` (gem evt. ændringer) og `git switch -c oe04 start` giver projektet
+  Vil de hellere opleve fejlsøgningen: `git stash -u` (gem evt. ændringer) og `git switch -c e04 start` giver projektet
   med fejlen igen på en ny branch. Bagefter: `git switch -` tilbage (og `git stash pop`).

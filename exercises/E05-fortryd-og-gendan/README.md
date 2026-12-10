@@ -37,4 +37,4 @@ Du prøver, hvordan du kommer tilbage, når agenten har lavet mere end du kan ov
 
 ## Hvis du har ekstra tid
 - Prøv at bruge rewind til kun at gendanne **samtalen** og ikke koden. Hvornår kunne det være nyttigt?
-- Lav opgaven i punkt 2 igen, men bed agenten arbejde på en ny Git-branch. Hvordan ændrer det oprydningen?
+- Lav opgaven i punkt 2 igen, men bed agenten arbejde på en ny Git-branch, fx *"Opret en ny Git-branch, `sqlite-forsoeg`, og arbejd kun på den: omskriv lagringen fra JSON-filer til SQLite som før."* Hvordan ændrer det oprydningen?

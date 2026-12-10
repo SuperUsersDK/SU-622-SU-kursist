@@ -81,4 +81,4 @@ Automatiske tests (protokol, fejlinput, påske og helligdage, vejr-payloaden) k�
 `python instructor/tjek_alt.py`, eller alene med `python -m pytest exercises/mcp-servers` fra repo-roden.
 `mini_mcp.py` svarer med en JSON-RPC-fejl i stedet for at gå ned ved ugyldig JSON, og forhandler protokolversion
 (svarer med klientens version, hvis den understøttes, ellers 2025-06-18). Ændret 2026-11-24 – afprøv forbindelsen
-med `/mcp` på en kursusmaskine ved gen-tjekket i uge 49.
+med `/mcp` på en kursusmaskine ved gen-tjekket før næste hold.

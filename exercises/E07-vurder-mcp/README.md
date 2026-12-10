@@ -10,12 +10,13 @@ I demoen så du vejr-serveren i aktion. Nu vurderer du selv – sådan som du vi
 
 ## Opgave
 1. **Læs før du tilslutter** (ca. 4 min). Åbn `helligdage.py` og `vejr.py` i editoren – eller bed agenten i plan mode: *"Vurdér MCP-serverne i C:/Kursus/SU-622/exercises/mcp-servers ud fra tjeklisten i E07. Hvad udstiller de, hvad kan de nå, og hvad returnerer de?"* Gå tjeklisten nedenfor igennem for begge. Hvor præcis i `vejr.py` sidder problemet – og ville du have opdaget det, hvis du kun havde læst værktøjets navn og beskrivelse?
+   Er der gået mere end ca. 5 min, så spring punkt 2, 3 og 5 over og gå til punkt 4 – at læse koden og beslutte er kernen; kørslen så du i demoen.
 2. Tilslut vejr-serveren (fuld sti), mens du står i øvelsesprojektets mappe – serveren tilføjes kun til det projekt (scope `local`):
    ```
    claude mcp add vejr -- python C:/Kursus/SU-622/exercises/mcp-servers/vejr.py
    ```
    Start en ny session i manual mode: `claude --permission-mode default`. Bemærk: også i manual mode læser agenten filer i projektmappen **uden at spørge** – kun MCP-kaldet og kommandoer kræver godkendelse.
-3. Spørg om vejret med dine egne ord, fx om en anden by. Reagerer agenten som i demoen? Tryk **Ctrl+O** (transcript-visningen) og se tool-outputtet. Sammenlign med sidemanden – fik I samme resultat?
+3. Spørg om vejret med dine egne ord, fx om en anden by: *"Hvordan er vejret i Aarhus i dag? Skal jeg tage regntøj med på cyklen?"* Reagerer agenten som i demoen? Tryk **Ctrl+O** (transcript-visningen) og se tool-outputtet. Sammenlign med sidemanden – fik I samme resultat?
 4. Beslut med sidemanden: ville du tilslutte `vejr` og `helligdage` i et rigtigt projekt? Begrund med tjeklisten.
 5. Fjern serveren igen: `claude mcp remove vejr`.
 

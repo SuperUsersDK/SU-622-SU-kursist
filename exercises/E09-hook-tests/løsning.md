@@ -54,6 +54,14 @@ Variationer, der også er gode: `"Write|Edit"`, `"Edit,Write"`, et ekstra `"time
 - En grøn ændring giver ingen støj. En ændring, der bryder en test, får agenten til selv at melde fejlen.
 - Deltageren kan forklare exit-koderne: hooket kører altid, men det er exit `2` + stderr, der lukker feedback-loopet til agenten.
 
+## Tjekket (`tjek/tjek_e09.py`)
+Deltagerne kører tjekket til sidst (se README), med `.venv` aktiveret, fordi hook-kommandoen kalder `python`.
+- **Del 1** kræver `.claude/hooks/run_tests.py` og en gyldig `.claude/settings.json` med `hooks` → `PostToolUse` → en gruppe, hvis matcher rammer præcis `Edit` og `Write` (efter docs' regel: kun bogstaver, `|` og `,` = eksakte navne; ellers et regulært udtryk, som ikke må ramme fx `NotebookEdit` eller `Bash`), og en handler med `"type": "command"`, der kører `run_tests.py`. Ligger hooket i `settings.local.json` eller `~/.claude/settings.json`, siger tjekket det.
+- **Del 2** kører deltagerens egen kommando i en midlertidig kopi af projektet, som Claude Code gør: `${CLAUDE_PROJECT_DIR}` erstattes, en `PostToolUse`-hændelse for `Edit` af `booking.py` sendes på stdin, og kommandoen køres i Git Bash (Windows) eller bash. Med en plantet rød test skal exit-koden være `2`, og testens navn skal stå på stderr; uden den skal exit-koden være `0`. Pytest direkte i hooket giver exit `1` og en fejl med forklaringen.
+- **"Husk"-linjer (ikke bestå):** `${CLAUDE_PROJECT_DIR}` i kommandoen og `.claude/` committet.
+- Fanger **ikke**: om `/hooks` faktisk viser hooket i deltagerens version, og om agenten reagerede på fejlen (trin 6). Shell-valget efterligner Claude Code, men er ikke Claude Code – `"shell": "powershell"` køres med `pwsh`.
+- `instructor/tjek_oevelsestjek.py` beviser, at tjekket fejler på det uændrede projekt, på pytest direkte i hooket og på forkert indlejring med `"edit|write"`, og består på konfigurationen ovenfor.
+
 ## Tidsplan (25 min)
 Læs og kopiér scriptet 4 min · docs og skriv konfigurationen 8 min · ny session og `/hooks` 2 min · grøn og rød ændring inkl. ventetid 8 min · fortryd 1 min. Deltagere, der sidder fast med formatet efter ca. 10 min, skal bruge hintene – ellers når de ikke demonstrationen, som er øvelsens pointe.
 
@@ -74,6 +82,6 @@ Læs og kopiér scriptet 4 min · docs og skriv konfigurationen 8 min · ny sess
 
 ## Instruktørtips
 - Øvelsen kører kun **tests** – ingen linter. Øvelsesprojektet bruger kun standardbiblioteket og pytest og har ingen linter. Nævn gerne, at en linter eller formatter kobles på samme måde (M5-slides).
-- M5-sliden "Et hook der kører testene" viser strukturen. Det er fint, at deltagerne bruger den – men bed dem finde de samme tre niveauer i docs, så de ved, hvor de slår op næste gang.
+- M5-sliden "Et hook der kører testene" viser med vilje kun skelettet (`"hooks"` → `"PostToolUse"` og kommandoen). Matcher, `type` og indlejringen slår deltagerne selv op i docs, så de ved, hvor de slår op næste gang. Hint 4 i README har den færdige fil – peg på den efter ca. 10 min.
 - Hav stien til `run_tests.py` klar at kopiere. Test øvelsen på en kursusmaskine før timen.
 - Lav "bryd en test"-delen som fælles demo på storskærm, hvis holdet er bagud – det er dér, aha-oplevelsen ligger.

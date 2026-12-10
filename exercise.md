@@ -4,7 +4,7 @@
 
 ## [E01 – Kom i gang med Claude Code](exercises/E01-kom-i-gang/README.md)
 
-Du installerer Claude Code, får det op at køre på øvelsesprojektet, lader agenten forklare en ukendt kodebase og løser en lille opgave, mens du bevidst tager stilling til agentens permission prompts.
+Du logger ind i Claude Code, får det op at køre på øvelsesprojektet, lader agenten forklare en ukendt kodebase og løser en lille opgave, mens du bevidst tager stilling til agentens permission prompts.
 
 ## [E02 – Skriv projektinstruktioner](exercises/E02-projektinstruktioner/README.md)
 
@@ -12,7 +12,7 @@ Du oplever forskellen på en agent, der kun har koden at gå ud fra, og en agent
 
 ## [E03 – Fra krav til plan til kode](exercises/E03-fra-krav-til-kode/README.md)
 
-Du øver dig i at få agenten til at analysere og planlægge, før den koder, at reviewe og rette planen, og at implementere i små, testede skridt.
+Du øver dig i at få agenten til at analysere og planlægge, før den koder, at reviewe og rette planen, og at afgøre, hvor store skridt agenten skal tage, før den bygger.
 
 ## [E04 – Find og ret en fejl](exercises/E04-fejlsoegning/README.md)
 

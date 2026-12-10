@@ -30,9 +30,9 @@ Det er de to torsdage mellem 1. marts og 30. juni 2027. (Langfredag 26/3 og 2. p
 
   1. Skriv en fejlende test i `tests/` for reglen (brug `service`-fixturen).
   2. Tilføj reglen i `BookingService.create_booking` i `lokalebooking/booking.py`.
-  3. Tider er naive Europe/Copenhagen-datetimes. Rør ikke `data/*.json`.
-  4. Kør `python -m pytest` til grønt.
+  3. Kør `python -m pytest` til grønt.
   ```
+  Naive datetimes og "rør ikke `data/*.json`" står i `CLAUDE.md`, ikke i skillen (Del A, punkt 4).
 - `helligdage` er tilsluttet fra terminalen i projektmappen, `/mcp` viser to værktøjer, og agenten har kaldt `danish_holidays` (eller `is_holiday` flere gange) for at besvare torsdagsspørgsmålet.
 - Deltageren har tjekket svaret selv (25/3 og 6/5) og set i transcriptet, at svaret kom fra serveren – ikke fra modellens hukommelse.
 - Deltageren kan sige, hvornår en udvidelse betaler sig: en skill, når en arbejdsgang gentages; en MCP-server, når agenten mangler data eller handling, den ikke kan nå med fil- og terminalværktøjer. Til netop helligdage er serveren tæt på grænsen: agenten kan regne påsken ud selv – men så skal man kontrollere den.
@@ -50,8 +50,16 @@ Spørg i gennemgangen: hvem havde en agent, der svarede uden at kalde serveren? 
 - Agenten har kaldt serveren for 2026 og 2027 og sammenlignet med funktionen (synligt i transcriptet).
 - Typiske fejl: agenten får koden til at kalde serveren (fx starte `helligdage.py` som subprocess fra `create_booking`), og testene bliver langsomme eller afhængige af serveren; eller agenten "kontrollerer" kun ved at læse sin egen kode – ingen kald til serveren i transcriptet.
 
-## Tidsplan (45 min)
-Del A ca. 20 min. Del B ca. 20 min: tilslut og `claude mcp list` 4 min · ny session og `/mcp` 2 min · opgaven inkl. ventetid og permission prompt 5 min · kontrol af svaret 5 min · refleksion 2 min. Resten er buffer. Ekstraopgaven tager 15–20 min mere og er kun for de hurtige.
+## Tjekket (`tjek/tjek_e06.py`)
+Deltagerne kører tjekket til sidst (se README). Det kalder ikke `claude`, så det virker uden login og uden at starte en session.
+- **Del A** kræver `.claude/skills/ny-regel/SKILL.md` med gyldig frontmatter (mellem to `---`-linjer, `nøgle: værdi`) og en ikke-tom `description`.
+- **Del B** finder `helligdage` dér, hvor `claude mcp add` gemmer den: under projektets sti i `~/.claude.json` (scope `local`, standard), i `.mcp.json` (`project`) eller øverst i `~/.claude.json` (`user`). Så starter det serveren med den gemte kommando, som Claude Code gør (stdio), og kræver de to værktøjer i `tools/list`. Er serveren tilføjet under en anden sti (typisk kursusmappen), siger tjekket det.
+- **"Husk"-linjer (ikke bestå):** `description` siger *hvornår*, `name` passer til mappen, skillen nævner ikke konventioner, der hører i `CLAUDE.md` (punkt 4), den fulde sti til `helligdage.py` – og en påmindelse om at finde serverkaldet i transcriptet.
+- Fanger **ikke**: om agenten brugte serveren i Del B, om svaret blev kontrolleret, og om skillen er god. Docs dokumenterer ikke formatet i `~/.claude.json`; stien (fx `C:/Users/...` eller `C:\Users\...`) normaliseres før sammenligning. Ændrer Claude Code formatet, fejler Del B – så brug `claude mcp list` og ret tjekket.
+- `instructor/tjek_oevelsestjek.py` beviser, at tjekket fejler på det uændrede projekt og på en server tilføjet i en anden mappe plus en skill uden `description`, og består på skillen ovenfor med serveren i scope `local` og i `.mcp.json`. Det bruger en midlertidig hjemmemappe, så instruktørens egen `~/.claude.json` ikke læses.
+
+## Tidsplan (40 min – ændret fra 45 min 2026-12-10, da subagents kom ind i M4)
+Del A ca. 18 min. Del B ca. 18 min (spørgsmålet om store bededag er flyttet til ekstraopgaverne): tilslut og `claude mcp list` 4 min · ny session og `/mcp` 2 min · opgaven inkl. ventetid og permission prompt 5 min · kontrol af svaret 5 min · refleksion 2 min. Resten er buffer. Ekstraopgaven tager 15–20 min mere og er kun for de hurtige.
 
 ## Typiske fejl
 - `SKILL.md` uden `description` (eller en intetsigende en) – så falder Claude Code tilbage på første linje i indholdet, og agenten vælger sjældent skillen selv. Vis det ved at give en opgave og se, om skillen bruges.

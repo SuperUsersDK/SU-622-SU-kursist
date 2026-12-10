@@ -1,6 +1,6 @@
 # E09 – Lav et hook, der kører tests
 
-**Modul:** M5 · **Niveau:** 2 af 3 · **Tid:** 25 min · **Forudsætninger:** E08
+**Modul:** M5 · **Niveau:** 2 af 3 · **Tid:** 25 min · **Forudsætninger:** E01 (helst E08)
 
 ## Formål
 Du laver et **hook**: et deterministisk check, der kører *uden om* agenten. Hvor en instruktion kan ignoreres, kører et hook altid. Her kører testene automatisk, hver gang agenten har rettet en Python-fil, og agenten får besked, hvis den brød noget. Du kobler det sammen med E08: testene bliver den feedback, agenten får – uden at nogen beder om det.
@@ -15,6 +15,8 @@ Exit-koden fra et `PostToolUse`-hook afgør, hvem der hører om resultatet:
 | alt andet | Kun en kort notits til dig – agenten får **ikke** besked |
 
 `python -m pytest` afslutter med `1`, når en test fejler. Lægger du pytest direkte i hooket, ser agenten derfor aldrig de røde tests. Derfor får du et lille script, `run_tests.py`, der oversætter "test fejlede" til exit `2`. Konfigurationen skriver du selv.
+
+**Spring ind:** nåede du ikke E08, eller er projektet rodet? E09 bruger kun projektets egne tests, så projektet, som det var i E01, er nok. Start på en ny gren fra udgangspunktet: `git stash -u` og `git switch -c e09 start`. Bliv på grenen resten af dagen – E11 bygger videre på din `.claude/settings.json`.
 
 ## Specifikation
 Hooket skal:
@@ -56,6 +58,12 @@ Hooket skal:
    ```
 
 ## Når du er færdig
+- **Kør tjekket – det siger ja eller nej, uanset hvordan du promptede.** Fra projektmappen, med projektets `.venv` aktiveret:
+  ```
+  python "C:\Kursus\SU-622\exercises\E09-hook-tests\tjek\tjek_e09.py"
+  # macOS/Linux: python <kursusmappe>/exercises/E09-hook-tests/tjek/tjek_e09.py
+  ```
+  Del 1 tjekker `.claude/settings.json` mod specifikationen. Del 2 kører din hook-kommando, som Claude Code gør, i en kopi af projektet – først med en plantet rød test, så uden – og ser på exit-koden og stderr. Dit projekt ændres ikke. Linjerne under "Husk" er gode vaner, ikke bestå/ikke bestå.
 - Du har skrevet `.claude/settings.json` selv, og `/hooks` viser dit `PostToolUse`-hook under *project*.
 - Når agenten bryder en test, får den besked fra hooket og nævner fejlen af sig selv.
 - Du kan forklare, hvad `run_tests.py` gør, og hvorfor `python -m pytest` direkte i hooket ikke ville have virket.

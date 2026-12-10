@@ -1,12 +1,14 @@
 # E10 – Review en AI-genereret pull request
 
-**Modul:** M5 · **Niveau:** 3 af 3 · **Tid:** 20 min · **Forudsætninger:** E01, E08
+**Modul:** M5 · **Niveau:** 3 af 3 · **Tid:** 20 min · **Forudsætninger:** E01
 
 ## Formål
 Du øver at **kvalitetssikre** kode, en agent har skrevet. Du skal ikke rette noget – du skal læse en diff kritisk og skrive de review-kommentarer, der ville sende den tilbage til forbedring.
 
 ## Baggrund
 En kollega har bedt en agent tilføje en ny funktion til lokalebooking: **ugentlige bookinger** (book det samme tidsrum hver uge i et antal uger). Agenten lavede en pull request. Den ligger som en patch i denne mappe: `pr-ugentlige-bookinger.patch`. Testene er grønne – men det betyder ikke, at koden er rigtig.
+
+**Spring ind:** E10 kræver kun projektet fra E01 – review-branchen starter alligevel fra `start`. Har du ændringer, du ikke vil committe i punkt 1, så gem dem med `git stash -u` i stedet, og hent dem igen med `git stash pop`, når du har ryddet op.
 
 ## Opgave
 1. Sørg for ren `git status` i dit lokalebooking-projekt: commit dit arbejde fra E03–E09, også `.claude/` med hooket fra E09 (`git add -A` og `git commit -m "Mit arbejde fra dag 1 og 2"`) – ellers følger det med ind i PR'en og forsvinder, når du rydder op. Læg så "pull requesten" ind på en branch, så det ligner et rigtigt review. Branchen starter fra tagget `start` fra E01 – projektets udgangspunkt – fordi PR'en er lavet mod den version og ikke kan lægges ind oven på dine egne ændringer:
@@ -30,9 +32,15 @@ En kollega har bedt en agent tilføje en ny funktion til lokalebooking: **ugentl
    Stemmer resultatet med din forventning? Fik du besked, hvis noget ikke kunne bookes? Sæt datafilen tilbage bagefter, så dine prøver ikke følger med: `git restore data/bookings.json`.
 5. Nu må du bruge agenten – men som **review-assistent**, ikke som fikser. Start den i manual mode (`claude --permission-mode default`), så du kan afvise, hvis den alligevel vil rette noget:
    *"Review denne diff for fejl og mangler. Ret ikke noget. Peg på korrekthed, fejlhåndtering og om testen faktisk beviser noget."*
-6. Skriv 2–4 konkrete review-kommentarer i `REVIEW.md`, under overskriften "Kommentarer" – sådan som du ville skrive dem på en rigtig PR. Hver kommentar: filnavn og linje, hvad er galt, hvorfor er det et problem, og hvad bør der ske. Filen står i `.gitignore`, så den hverken kommer med i en commit eller forsvinder, når du skifter branch.
+6. Skriv 2–4 konkrete review-kommentarer i `REVIEW.md`, under overskriften "Kommentarer" – sådan som du ville skrive dem på en rigtig PR. Tilsammen skal de dække mindst tre problemer; hænger to problemer sammen i samme kode, må de gerne stå i én kommentar. Hver kommentar: filnavn og linje, hvad er galt, hvorfor er det et problem, og hvad bør der ske. Filen står i `.gitignore`, så den hverken kommer med i en commit eller forsvinder, når du skifter branch.
 
 ## Når du er færdig
+- **Kør tjekket – det siger ja eller nej, uanset hvordan du promptede.** Fra projektmappen (der, hvor `REVIEW.md` ligger):
+  ```
+  python "C:\Kursus\SU-622\exercises\E10-review\tjek\tjek_e10.py"
+  # macOS/Linux: python <kursusmappe>/exercises/E10-review/tjek/tjek_e10.py
+  ```
+  Del 1 tjekker formen: mindst 2 kommentarer under "Kommentarer" med filnavn og linje. Del 2 er en afkrydsningsliste: den leder efter ord, der viser, at du har beskrevet problemerne, og kræver mindst tre. Et script kan ikke vurdere et review – ser tjekket ikke noget, du har fundet, så vis det til instruktøren.
 - Du har fundet mindst **tre** selvstændige problemer, og mindst ét af dem fanger testene ikke.
 - `REVIEW.md` har 2–4 kommentarer med filnavn og linje, og de siger *hvad og hvorfor*, ikke bare "ret det".
 - Du kan forklare, hvorfor grønne tests ikke var nok her.
@@ -70,7 +78,7 @@ Tag ét hint ad gangen.
   requirement. Report file, line, what and why.
   ```
   Start en ny session, og bed den reviewe ændringen: *"Brug reviewer på min ændring."* Fandt den noget, du og `/code-review` missede – eller omvendt? Hvad kom tilbage i hovedsessionen? (Sliden "En review-agent" kører `git diff` på ucommittede ændringer; her er PR'en committet, så den kører `git show HEAD`.)
-- Skriv test-først (som i E08) den test, der *burde* have fanget den mest alvorlige fejl – den skal være rød på PR'en.
+- Skriv test-først (som i E08) den test, der *burde* have fanget den mest alvorlige fejl – den skal være rød på PR'en. Med agenten fx: *"Skriv en test, der beviser fejlen fra min første kommentar i REVIEW.md. Den skal være rød på den nuværende kode – ret ikke koden."*
 
 ## Ryd op
 Gør det til sidst – også ekstraopgaverne bruger review-branchen.

@@ -1,120 +1,71 @@
 # E01 – Kom i gang med Claude Code
 
-**Modul:** M1 · **Niveau:** 1 af 1 · **Tid:** 40 min (heraf ca. 10 min installation) · **Forudsætninger:** Ingen – kursusmaskinen har PowerShell 7, Git og Python
+**Modul:** M1 · **Niveau:** 1 af 1 · **Tid:** 40 min · **Forudsætninger:** Ingen – kursusmaskinen har PowerShell 7, Git, Python, VS Code og Claude Code
 
 ## Formål
-Du installerer Claude Code, får det op at køre på øvelsesprojektet, lader agenten forklare en ukendt kodebase og løser en lille opgave, mens du bevidst tager stilling til agentens permission prompts.
+Du logger ind i Claude Code, får det op at køre på øvelsesprojektet, lader agenten forklare en ukendt kodebase og løser en lille opgave, mens du bevidst tager stilling til agentens permission prompts. Til sidst prøver du de to andre steder, Claude Code kører: VS Code-udvidelsen og desktop-appen.
 
 ## Opgave
 
-**Kursusmappen.** Alt kursusmaterialet ligger allerede på din maskine i mappen `C:\Kursus\SU-622` – den kalder vi
-*kursusmappen*, og det er den, der står som `<kursusmappe>` i øvelserne. Du skal ikke hente eller klone noget først. Den indeholder `exercises/`
-(øvelserne), `sample-project/` (øvelsesprojektet) og `handouts/` (snydearket). Tjek, at den findes:
-```powershell
-ls C:\Kursus\SU-622
-```
-Mangler mappen, så sig til – instruktøren hjælper.
+**Kursusmappen.** Alt kursusmaterialet ligger allerede på din maskine i `C:\Kursus\SU-622` – den kalder vi
+*kursusmappen*, og det er den, der står som `<kursusmappe>` i øvelserne. Den indeholder `exercises/` (øvelserne),
+`sample-project/` (øvelsesprojektet) og `handouts/` (snydearket). Claude Code er installeret på forhånd – hvordan du
+installerer det derhjemme, står i snydearket.
 
-### Del A – installér Claude Code og log ind (ca. 10 min)
-1. Åbn en terminal med profilen **"PowerShell"** – ikke "Windows PowerShell". Tjek, at det er PowerShell 7:
-   ```powershell
-   $PSVersionTable.PSVersion
-   ```
-   Den skal vise 7.x.
-2. Installér Claude Code med den native installer, som selv holder sig opdateret:
-   ```powershell
-   irm https://claude.ai/install.ps1 | iex
-   ```
-   (macOS/Linux: `curl -fsSL https://claude.ai/install.sh | bash`)
-3. Luk terminalen, åbn en ny, og tjek installationen:
+### Del A – log ind (ca. 5 min)
+1. Åbn en terminal med profilen **"PowerShell"** (PowerShell 7 – ikke "Windows PowerShell"), og tjek, at Claude Code er der:
    ```
    claude --version
-   claude doctor
    ```
-   Siger terminalen, at `claude` ikke findes, så har installeren lagt `claude.exe` i `%USERPROFILE%\.local\bin`, men ikke
-   sat mappen på PATH (installeren skriver det under *Setup notes*). Sæt den selv – kun første gang:
-   ```powershell
-   $bin = "$env:USERPROFILE\.local\bin"
-   $sti = [Environment]::GetEnvironmentVariable('PATH', 'User')
-   if (($sti -split ';') -notcontains $bin) { [Environment]::SetEnvironmentVariable('PATH', "$sti;$bin", 'User') }
-   ```
-   Luk terminalen, åbn en ny, og kør `claude --version` igen.
-4. Start Claude Code:
+2. Start Claude Code og log ind:
    ```
    claude
    ```
-   (Her er arbejdsformen ligegyldig – du starter kun for at logge ind. Fra punkt 6 starter vi i manual mode.)
-   Første gang åbner Claude Code en browser. **Log ind med din egen arbejdskonto via single sign-on** – på samme måde som, når du logger ind på jeres andre firmasystemer – og godkend adgangen. Åbner browseren ikke af sig selv, så tryk `c` i terminalen for at kopiere login-adressen, åbn den i browseren, og indsæt koden i terminalen, hvis den beder om det. Når terminalen siger, at du er logget ind, så skriv `/status` og tjek, at login-metoden er din organisations licens – ikke en API-nøgle. Afslut med `/exit`.
-   Du bruger din egen licens, så forbruget tæller på dit eget sæde. Brug derfor ikke Claude til andet arbejde, mens kurset kører. Når kurset er slut, skriver du `/logout` i Claude Code og logger også ud af din konto i browseren – maskinen er ikke din.
+   Første gang åbner Claude Code en browser. **Log ind med din egen arbejdskonto via single sign-on** og godkend adgangen. Åbner browseren ikke af sig selv, så tryk `c` i terminalen for at kopiere login-adressen og åbn den selv. Skriv derefter `/status` og tjek, at login-metoden er din organisations licens – ikke en API-nøgle. Afslut med `/exit`.
 
-Fejler noget i del A, så sig til med det samme – instruktøren hjælper, mens resten går videre.
+   Forbruget tæller på dit eget sæde, så brug ikke Claude til andet, mens kurset kører. Når kurset er slut, skriver du `/logout` i Claude Code og logger ud i browseren og i desktop-appen – maskinen er ikke din.
 
-### Del B – øvelsesprojektet
-5. Kopiér `sample-project` til din egen arbejdsmappe og gør den til et Git-repository.
+Fejler login, så sig til med det samme – instruktøren hjælper, mens du går videre med del B.
 
-   PowerShell 7 (Windows):
+### Del B – øvelsesprojektet (ca. 25 min)
+3. Klargør projektet med ét script. Det kopierer `sample-project` til `$HOME\lokalebooking`, laver et virtuelt environment med pytest, gør projektet til et Git-repository med tagget `start` (udgangspunktet, som senere øvelser kan springe tilbage til) og kører testene:
    ```powershell
-   Copy-Item -Recurse C:\Kursus\SU-622\sample-project $HOME\lokalebooking
+   & C:\Kursus\SU-622\exercises\E01-kom-i-gang\klargoer-projekt.ps1
    cd $HOME\lokalebooking
-   ```
-   bash:
-   ```bash
-   cp -r <kursusmappe>/sample-project ~/lokalebooking
-   cd ~/lokalebooking
-   ```
-   Lav et **virtuelt environment** til projektet og installér pytest i det. Python er ikke sat op med pytest globalt, og
-   den slags pakker hører hjemme i projektets eget environment (`.venv/` er ignoreret af Git).
-
-   PowerShell 7 (Windows):
-   ```powershell
-   python -m venv .venv
    .venv\Scripts\Activate.ps1
-   python -m pip install -r requirements-dev.txt
    ```
-   bash:
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   python -m pip install -r requirements-dev.txt
-   ```
-   Prompten viser nu `(.venv)`. Environmentet gælder kun i den terminal, hvor du aktiverede det: **åbner du en ny
-   terminal i projektmappen** (fx i en senere øvelse), så kør aktiveringslinjen igen, før du starter `claude` – så
-   bruger agentens `python -m pytest` også environmentet.
-
-   Har du ikke brugt Git på maskinen før, så sæt dit navn og din e-mail først (ellers fejler `git commit`):
-   ```
-   git config --global user.name "Dit Navn"
-   git config --global user.email "dig@firma.dk"
-   ```
-   Derefter (begge):
-   ```
-   git init
-   git add .
-   git commit -m "Udgangspunkt"
-   git tag start
-   python -m pytest
-   ```
-   Tagget `start` markerer projektets udgangspunkt. Det skal bruges i E10 på dag 2.
-6. Start Claude Code i projektmappen i manual mode, så du ser agentens permission prompts:
+   (macOS/Linux: `bash <kursusmappe>/exercises/E01-kom-i-gang/klargoer-projekt.sh`, derefter `cd ~/lokalebooking` og `source .venv/bin/activate`.)
+   Prompten viser nu `(.venv)`. Åbner du en ny terminal i projektmappen senere, så kør aktiveringslinjen igen, før du starter `claude`.
+4. Start Claude Code i projektmappen i manual mode, så du ser agentens permission prompts:
    ```
    claude --permission-mode default
    ```
-   (Nyere versioner starter ellers i auto mode, hvor agenten selv afgør det meste. Det kigger vi på i M6.)
-7. Bed agenten forklare kodebasen (er du bagud, så nøjes med et kort spørgsmål og gå videre til punkt 8), fx: *"Forklar arkitekturen i dette projekt. Hvilke moduler er der, hvordan hænger de sammen, og hvordan kører man tests?"* Læg mærke til hvilke filer den læser.
-8. Tryk **Shift+Tab** et par gange og se, hvordan arbejdsformen skifter nederst i vinduet (Manual → accept edits → plan → auto). Stil i **plan mode** spørgsmålet: *"Hvordan ville du tilføje et filter til `rooms`-kommandoen, så man kun ser lokaler med mindst N pladser?"* Agenten må ikke ændre filer i plan mode – kun undersøge og foreslå. Når planen er klar, spørger Claude Code, om den skal udføres: tryk **Esc**, eller vælg **"Tell Claude what to change"** (hedder i nogle versioner "No, keep planning") – så bliver du i plan mode. Vælg hverken "Yes, and use auto mode" (slår auto mode til, så du ikke ser de godkendelser, punkt 10 handler om) eller "Yes, manually approve edits" (så begynder agenten at rette filer, før du har skiftet tilbage i punkt 9).
-9. Skift tilbage til Manual (Shift+Tab) og bed agenten implementere filteret som `rooms --min-capacity N`, inklusive en test.
-10. Når agenten beder om lov til at redigere en fil eller køre en kommando: **læs** hvad den vil, før du svarer. Vælg ikke "Yes, and switch to auto mode", hvis den dukker op – så er du ude af manual. Afvis mindst én gang med en begrundelse (fx *"nej, kør testene med `python -m pytest`"*) og se hvordan den reagerer.
-11. Kør selv `python -m pytest` og `python -m lokalebooking rooms --min-capacity 8`, og commit ændringen.
-12. Se tilbage på punkt 9–10 med agent-loopet fra sliden (forstå → handle → kontrollere): hvad gjorde agenten i hvert trin? Kørte den selv testene for at kontrollere sig selv – eller stoppede den, da den *troede*, den var færdig?
+   (Uden flaget starter nyere versioner i auto mode, hvor agenten selv afgør det meste. Det kigger vi på i M6.)
+5. Bed agenten forklare kodebasen, fx: *"Forklar arkitekturen i dette projekt. Hvilke moduler er der, hvordan hænger de sammen, og hvordan kører man tests?"* Læg mærke til hvilke filer den læser.
+6. Tryk **Shift+Tab** et par gange og se arbejdsformen skifte nederst i vinduet (Manual → accept edits → plan → auto). Bed i **plan mode** om en plan for et filter til `rooms`-kommandoen, så man kun ser lokaler med mindst N pladser (`rooms --min-capacity N`), inklusive en test, fx: *"Lav en plan for et nyt flag `rooms --min-capacity N`, der kun viser lokaler med mindst N pladser. Planen skal også have en test."* Plan mode ændrer ingen filer. Når planen er klar, så tryk **Esc** – vælg ikke "Yes, and use auto mode", for så ser du ikke godkendelserne i punkt 8.
+7. Skift tilbage til Manual (Shift+Tab) og bed agenten implementere planen, fx: *"Implementér planen."*
+8. Når agenten beder om lov til at redigere en fil eller køre en kommando: **læs** hvad den vil, før du svarer. Afvis mindst én gang med en begrundelse (fx *"nej, kør testene med `python -m pytest`"*) og se, hvordan den reagerer.
+9. Commit ændringen, og se tilbage med agent-loopet fra sliden (forstå → handle → kontrollere): kørte agenten selv testene for at kontrollere sig selv – eller stoppede den, da den *troede*, den var færdig?
+
+### Del C – samme agent, to andre steder (ca. 10 min – spring over, hvis du er bagud)
+Terminalen, VS Code-udvidelsen og desktop-appen er den samme agent med de samme indstillinger (`settings.json`, `CLAUDE.md`). Forskellen er, hvordan du ser og godkender ændringerne.
+
+10. **VS Code-udvidelsen:** Åbn projektet med `code .`, åbn `lokalebooking/cli.py`, og klik Claude-ikonet (den orange stjerne) øverst til højre i editoren. Udvidelsen deler login med terminalen. Klik på arbejdsformens navn nederst i promptfeltet og vælg **Manual**. Spørg: *"Hvor er testen for rooms --min-capacity, og hvad dækker den?"* Læg mærke til, hvordan en foreslået ændring vises som diff i editoren.
+11. **Desktop-appen:** Åbn Claude-appen, vælg fanen **Code**, og vælg mappen `lokalebooking` (lokal session). Log ind med din arbejdskonto, hvis appen beder om det. Vælg **Manual** i rækken under promptfeltet, og stil samme spørgsmål. Læg mærke til diff-visningen og knappen til flere sessioner side om side.
+12. Hvilket sted vil du bruge til hvad? Skriv én linje – vi samler op i plenum.
 
 ## Når du er færdig
-- `claude --version` og `claude doctor` virker, og du er logget ind med din organisations licens (`/status` viser login-metoden – ikke en API-nøgle).
-- `python -m lokalebooking rooms --min-capacity 8` viser kun Kronborg, Rosenborg og Amalienborg.
-- `python -m pytest` er grøn, og der er en ny test for filteret.
+- **Kør tjekket – det siger ja eller nej, uanset hvordan du promptede.** Fra projektmappen:
+  ```
+  python "C:\Kursus\SU-622\exercises\E01-kom-i-gang\tjek\tjek_e01.py"
+  # macOS/Linux: python <kursusmappe>/exercises/E01-kom-i-gang/tjek/tjek_e01.py
+  ```
+  Det tjekker opsætningen (`claude`, tagget `start`, grønne tests) og afprøver `rooms --min-capacity` på sine egne testdata.
+- Du er logget ind med din organisations licens (`/status` viser login-metoden – ikke en API-nøgle).
 - Du har set mindst én permission prompt og taget bevidst stilling til den.
-- Du kan pege på, hvor agenten forstod, handlede og kontrollerede i punkt 9–10.
-- Ændringen er committet, og `git tag` viser `start`.
+- Du kan pege på, hvor agenten forstod, handlede og kontrollerede.
+- Ændringen er committet.
 
 ## Hvis du har ekstra tid
-- Prøv udvidelsen Claude Code for VS Code på samme projekt og sammenlign med terminalen.
 - Bed agenten om at gennemgå sin egen ændring: *"Gennemgå diffen og find svagheder."*
+- Kør `claude doctor` i terminalen og se, hvilke indstillinger og hvilken version du kører med.

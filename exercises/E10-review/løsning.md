@@ -39,6 +39,14 @@ Bemærk: et ukendt lokale (fx `--room small`, som kun findes i test-fixturen) gi
   - *"Testen asserter kun, at listen ikke er tom. Den bør tjekke antal, datoer og konflikt-tilfældet."*
 - Deltageren retter **ikke** koden (det var ikke opgaven) og kan forklare, at review handler om at pege præcist, ikke at overtage.
 
+## Tjekket (`tjek/tjek_e10.py`)
+Deltagerne kører tjekket til sidst (se README) fra projektmappen, hvor `REVIEW.md` ligger. Det er planens "afkrydsningsliste": et review kan ikke måles af et program, så tjekket er groft og ærligt om det.
+- **Del 1 (form):** `REVIEW.md` har en overskrift "Kommentarer" med mindst 2 kommentarer (underoverskrifter, listepunkter eller afsnit), der nævner en af patchens filer (`booking.py`, `cli.py`, `test_weekly.py`) og en linje (`linje 126`, `booking.py:126` ...).
+- **Del 2 (indhold):** leder efter nøgleord for hvert plantet problem – PR-1 (`range(1`, off-by-one, første uge, "fik 3" ...), PR-2 (`except BookingError`, sluger, lydløst, uden besked, ukendt lokale ...), PR-3 (`assert created`, ikke-tom, beviser intet ...) – og for de to ekstra fund (`local_datetime`/tidszone, `--weeks 0`). Bestå kræver mindst tre i alt, som README'en. Listen viser problemerne ved README'ens hint-titler, ikke ved facit, så en deltager, der kører tjekket tidligt, får en retning, ikke svaret.
+- **"Husk"-linjer (ikke bestå):** overskriften "Noter", 2–4 kommentarer og et "hvorfor/fordi" i teksten.
+- Fanger **ikke**: om kommentarerne er rigtige, præcise og venlige. Et review, der nævner `range(1, weeks)` for at rose det, tæller med, og et godt fund med uventede ord tæller ikke. Brug resultatet som afkrydsning, når du går rundt – ikke som karakter – og læs `REVIEW.md`.
+- `instructor/tjek_oevelsestjek.py` beviser, at tjekket fejler uden `REVIEW.md` og på et review med rigtig form, men kun stilkommentarer, og består på de tre kommentarer fra "Et godt resultat".
+
 ## Typiske fejl
 - Deltageren stoler på de grønne tests og godkender PR'en. Det er netop fælden – brug det i opsamlingen.
 - Man går direkte til agenten og beder den "fixe" i stedet for selv at læse diffen først. Pointen er at træne det menneskelige review; agenten er assistent.
@@ -50,7 +58,7 @@ Bemærk: et ukendt lokale (fx `--room small`, som kun findes i test-fixturen) gi
 - `REVIEW.md` dukker op i `git status`. `sample-project/.gitignore` har en regel for den, men en deltager, der tog `start`-tagget i E01 før reglen kom til, mangler den. Filen skal ikke committes: læg `REVIEW.md` i deres `.gitignore`, eller undgå `git add -A` på review-branchen.
 
 ## Instruktørtips
-- Tiden er stram med ventetid på agenten. Er holdet bagud efter ca. 10 min, så gør punkt 5 (agentens review) valgfrit – egne afprøvninger (punkt 4) og kommentarerne (punkt 6) er kernen. Tag tid på øvelsen ved gen-tjekket i uge 49.
+- Tiden er stram med ventetid på agenten. Er holdet bagud efter ca. 10 min, så gør punkt 5 (agentens review) valgfrit – egne afprøvninger (punkt 4) og kommentarerne (punkt 6) er kernen. Tag tid på øvelsen ved gen-tjekket før næste hold.
 - Patchen er verificeret: `git apply --check` går rent mod en frisk kopi, og `python -m pytest` er grøn efter (61 tests). Hver deltager arbejder i sin egen kopi (fra E01), så en branch + `git apply` er sikkert.
 - **Branchen skal starte fra `start`** (tagget fra E01). Lagt oven på deltagerens egne ændringer fejler patchen: en `find`-kommando fra E03 i `cli.py` eller en ny import fra E06 i `booking.py` giver "patch does not apply", og `--3way` redder det ikke. `python instructor/tjek_plantede_fejl.py` afprøver netop denne vej.
 - Mangler tagget, finder deltageren commit'en "Udgangspunkt" med `git log --oneline` og bruger dens hash. Fra `start` er datafilen også den oprindelige, så PR-2-eksemplet med Kronborg (booking #4) virker, selv om deltageren har ændret data undervejs.

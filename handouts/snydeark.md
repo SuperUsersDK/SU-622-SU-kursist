@@ -6,12 +6,35 @@ Claude Code ændrer sig hurtigt – er noget anderledes hos dig, så tjek `/help
 
 ## Installation og første session
 
+Kursusmaskinerne har Claude Code på forhånd. Derhjemme eller på arbejdet (ingen administrator nødvendig):
+
 ```
 irm https://claude.ai/install.ps1 | iex          # Windows (PowerShell 7)
 curl -fsSL https://claude.ai/install.sh | bash   # macOS / Linux / WSL
 claude --version
 claude doctor                                     # når noget ikke virker
 ```
+
+Den native installer opdaterer sig selv; WinGet og Homebrew gør ikke. På Windows ligger `claude.exe` i
+`%USERPROFILE%\.local\bin` – findes `claude` ikke i en ny terminal, så læg den mappe på din PATH.
+
+Kursusmaterialet (øvelser, øvelsesprojekt og snydeark) til din egen maskine:
+
+```
+git clone https://github.com/SuperUsersDK/SU-622-SU-kursist.git
+```
+
+### Tre steder at køre Claude Code (gennemgået 2026-12-10)
+
+| | Terminal (CLI) | VS Code-udvidelsen | Desktop-appen |
+|---|---|---|---|
+| Installér | kommandoerne ovenfor | Extensions → "Claude Code" (Anthropic), VS Code 1.94+ | Windows: claude.ai/claude-code/desktop-download?platform=win – derefter fanen **Code** |
+| Start | `claude` i projektmappen | Claude-ikonet øverst til højre i editoren | Code → vælg mappen (Local) |
+| Skift arbejdsform | Shift+Tab | klik på modens navn nederst i prompten | rækken under prompten |
+| Kun her | alle kommandoer, `!kommando`, `claude -p` | markering som kontekst (Alt+K), diff med Accept/Reject | flere sessioner side om side, worktrees |
+
+Alle tre bruger samme login, `settings.json`, `CLAUDE.md`, permissions og skills. Udvidelsen har sin egen kopi af
+Claude Code og lægger ikke `claude` på PATH – installér CLI'en også.
 
 | I sessionen | Hvad det gør |
 |---|---|
@@ -21,6 +44,16 @@ claude doctor                                     # når noget ikke virker
 | `/help` | kommandoer |
 | `/model` | vælg model |
 | `/exit` | afslut |
+
+| I prompten | Hvad det gør |
+|---|---|
+| `@fil` | henvis til en fil – Tab fuldfører stien |
+| `!kommando` | kør i shell, output til agenten (Windows: Git Bash → bash-syntaks) |
+| Esc | afbryd agenten, mens den arbejder |
+| Esc Esc | spol tilbage til et tidligere punkt (på tom prompt) |
+| Ctrl+V (Windows: Alt+V) | indsæt et skærmbillede |
+| Ctrl+T | vis agentens opgaveliste |
+| Ctrl+O | transcript-visningen: se værktøjskald og deres output |
 
 ## Arbejdsformer og permissions
 
@@ -142,7 +175,12 @@ På Windows er `~` din brugermappe: `~/.claude/` er `%USERPROFILE%\.claude` (Pow
 
 Samme mappe kan også indeholde `managed-mcp.json` (organisationens MCP-servere). På Windows kan IT også lægge
 settings i registreringsdatabasen (`HKLM\SOFTWARE\Policies\ClaudeCode`, via Group Policy eller Intune) – den vinder over
-filen.
+filen. Med Team eller Enterprise kan en administrator også sætte dem på claude.ai: Organization settings → Claude Code
+→ Managed settings.
+
+Nøgler, kun organisationen kan låse (eksempler): `allowManagedPermissionRulesOnly`, `allowManagedHooksOnly`,
+`allowManagedMcpServersOnly` (med `allowedMcpServers`/`deniedMcpServers`), `permissions.disableBypassPermissionsMode`
+(`"disable"`), `forceLoginMethod` og `forceLoginOrgUUID`.
 
 ### Hvem vinder?
 
@@ -210,7 +248,9 @@ Det, der driver forbruget: kontekstens størrelse, tænkning, model, subagents o
 ## Fra krav til kode og debugging
 
 - Lad agenten læse koden og stille spørgsmål, **før** den skriver kode.
-- Plan mode før større ændringer. Små skridt, tests i hvert skridt.
+- Plan mode før større ændringer.
+- Ét skridt = tre ja'er: det kan tjekkes med én kommando, du kan forklare hele diffen (tommelfinger: under ca. 200
+  linjer), og det kan committes alene med grønne tests. Nyt slags tjek → nyt skridt. Skriv "og stop" i prompten.
 - **Ctrl+G** åbner agentens plan i din editor, så du kan rette den, før du godkender.
 - `!kommando` kører en kommando direkte og lægger outputtet i samtalen (på Windows i Git Bash) – fx `!python -m pytest`.
 - Kører agenten i ring (samme fejl tredje gang): Esc → rul tilbage → `/clear` → skarpere prompt.
@@ -228,6 +268,15 @@ git clean -n                   # vis nye filer (tør-kørsel først)
 ```
 
 Checkpoints dækker agentens filredigeringer – ikke filer, som kun shell-kommandoer har ændret. Git er dit sikkerhedsnet.
+
+**Spring ind i en øvelse** fra projektets udgangspunkt (tagget `start` fra E01):
+
+```
+git stash -u                 # læg dine ændringer væk – også nye filer
+git switch -c e08 start      # ny branch fra udgangspunktet (eNN = øvelsen)
+git switch -                 # tilbage til den branch, du kom fra
+git stash pop                # hent dine ændringer igen
+```
 
 ## Skills, MCP og subagents
 

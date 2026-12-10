@@ -44,6 +44,24 @@ afvisning *skal* fejle, før reglen er implementeret.
   `if end - start > MAX_DURATION: raise BookingError(...)`.
 - Flere små commits: "test: kapacitetsgrænse", "fix: tillad fuldt lokale", osv.
 
+## Tjekket (`tjek/tjek_e08.py`) – ændret 2026-12-10
+Feedback fra første hold: "ikke altid nemt at validere resultatet, da det afhænger af prompten". Tjekket måler derfor
+resultatet, ikke prompten:
+- **Del 1** afprøver koden direkte (4 personer i et lokale med 4 pladser ok, 5 afvist; præcis 4 timer ok, 4 t 1 min afvist).
+- **Del 2** er et mutationstjek: i en midlertidig kopi af deltagerens projekt plantes fem kendte fejl én ad gangen
+  (fuldt lokale afvist, én for meget accepteret, præcis 4 timer afvist, 4 t 1 min accepteret, reglen mangler), og
+  deltagerens egne tests skal blive røde. Mutationerne pakker `create_booking` ind udefra, så de virker, uanset hvordan
+  agenten har skrevet reglen.
+- Fanger **ikke**: om testen var rød *før* rettelsen, og om commits er små. Det er gennemgangens spørgsmål.
+- Referencetests: `løsning/test_booking_rules.py` (kopieres til `tests/`). Den tilhørende kodeændring er `>=` → `>` og
+  `if end - start > timedelta(hours=4): raise BookingError(...)`. `instructor/tjek_oevelsestjek.py` beviser, at tjekket
+  fejler på det uændrede projekt og på en svag testsuite, og består på referenceløsningen.
+
+**Del B er ændret 2026-12-10** (feedback: "materialet antager, at AI'en er langt mindre kompetent, end den er"): i stedet
+for to scriptede prompts ("kun testene" → "implementér") får agenten hele test-først-forløbet i én prompt i accept edits.
+Del A er stadig guidet (niveau 1). Pointen er den samme – rød før grøn – men nu er det deltagerens opgave at *se efter*
+det røde skridt i agentens arbejde, og tjekket afgør, om testene er gode nok.
+
 ## Typiske fejl
 - Agenten retter **testen**, så den passer til den fejlbehæftede kode, i stedet for omvendt. Giv eksplicit besked: "ret koden, ikke testene", og reviewer diffen.
 - Testene køres mod `data/*.json` i stedet for `service`-fixturen, så datafilen ændres. Tjek `git status`. Brug fixturen fra `conftest.py`.
@@ -51,8 +69,9 @@ afvisning *skal* fejle, før reglen er implementeret.
 - Testen i del B er grøn fra start: den tester noget andet end reglen (fx en booking på præcis 4 timer) eller
   kalder ikke `create_booking`. Pointen med test-først er at se den fejle – en test, der aldrig har været rød, har
   ikke bevist noget.
-- Agenten implementerer reglen sammen med testene i ét hug. Afvis ændringen i produktionskoden (manual mode) og bed
-  om testene alene.
+- Agenten implementerer reglen sammen med testene i ét hug og springer det røde skridt over. Spørg deltageren: "Så du
+  testen fejle?" Hvis ikke: `git stash` koden, kør testene (røde), `git stash pop`. Nyere modeller gør det oftest rigtigt,
+  når prompten beder om det – men det er deltagerens ansvar at se efter.
 - Grænsen implementeres forkert (`>=` i stedet for `>`), så præcis 4 timer afvises – samme slags fejl som BUG-2.
 - Weekend-test med forkert dato: 12. december 2026 er en lørdag, 13. en søndag; 11. december er en fredag (hverdag).
 

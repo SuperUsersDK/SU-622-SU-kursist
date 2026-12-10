@@ -30,6 +30,12 @@ CLI til booking af mødelokaler. Python 3.12+, kun standardbiblioteket (pytest t
 - Ny logik hører hjemme i `BookingService` og skal have en test.
 ```
 
+## Tjekket (`tjek/tjek_e02.py`)
+Deltagerne kører tjekket til sidst (se README). Det læser `CLAUDE.md` i projektets rod (eller `.claude/CLAUDE.md`) og de filer, den importerer med `@` – så `@AGENTS.md` fra punkt 6 tæller med. Bestå kræver det, "Når du er færdig" siger: filen findes, er kort (over 75 linjer er en fejl, 61–75 en "Husk"-linje – README'en siger "ca. 60"), nævner `python -m pytest`, og har reglen om hverdage med tidspunkterne 07 og 18.
+- **"Husk"-linjer (ikke bestå):** naive datetimes, `legacy/`, `data/`, `AGENTS.md` uden import, `CLAUDE.md` committet og auto memory slået til igen (`autoMemoryEnabled` i brugerens `settings.json`).
+- Fanger **ikke**: om reglerne er formuleret, så agenten følger dem, om agenten faktisk gjorde det bedre i andet forsøg, og punkt 8 (hvilken linje hører hjemme i et hook). Det er nøgleord, ikke forståelse – det er dit spørgsmål i gennemgangen.
+- `instructor/tjek_oevelsestjek.py` beviser, at tjekket fejler på det uændrede projekt og på en lang `/init`-agtig fil med bare `pytest`, og består på `CLAUDE.md` ovenfor – også flyttet til `AGENTS.md` med `@AGENTS.md`.
+
 ## Typiske fejl
 - `/init`-forslaget beholdes uredigeret: langt, beskriver hvad koden allerede viser, og mangler reglerne der ikke står i koden. Pointen er at **skære ned** og **tilføje** det ikke-åbenlyse.
 - Instruktionerne bliver en roman. Lange filer følges dårligere og fylder i kontekstvinduet (dokumentationen anbefaler under 200 linjer – her sigter vi langt lavere).
