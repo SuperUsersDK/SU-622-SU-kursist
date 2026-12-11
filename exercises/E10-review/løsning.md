@@ -32,7 +32,7 @@ Bemærk: et ukendt lokale (fx `--room small`, som kun findes i test-fixturen) gi
 - Ugyldige værdier (`--weeks 0` eller negativ) giver ingen bookinger og ingen fejl – i familie med PR-2.
 
 ## Et godt resultat
-- Deltageren finder alle tre, eller i det mindste PR-1 og PR-3, og ser, at de hænger sammen: den dårlige test er grunden til, at korrekthedsfejlen slap igennem "grønne tests".
+- Deltageren finder mindst tre problemer, som README'en og tjekket kræver – helst alle tre plantede, ellers to af dem plus et af de ekstra fund ovenfor – og ser, at PR-1 og PR-3 hænger sammen: den dårlige test er grunden til, at korrekthedsfejlen slap igennem "grønne tests".
 - Review-kommentarer, der forklarer *hvorfor*, fx:
   - *"`range(1, weeks)` booker ikke startugen og giver weeks-1 bookinger. Forventet: weeks bookinger fra og med start. Tilføj en test, der tjekker både antal og datoer."*
   - *"At sluge BookingError skjuler konflikter for brugeren. Enten fejl samlet, eller rapportér hvilke uger der ikke kunne bookes."*
@@ -58,7 +58,7 @@ Deltagerne kører tjekket til sidst (se README) fra projektmappen, hvor `REVIEW.
 - `REVIEW.md` dukker op i `git status`. `sample-project/.gitignore` har en regel for den, men en deltager, der tog `start`-tagget i E01 før reglen kom til, mangler den. Filen skal ikke committes: læg `REVIEW.md` i deres `.gitignore`, eller undgå `git add -A` på review-branchen.
 
 ## Instruktørtips
-- Tiden er stram med ventetid på agenten. Er holdet bagud efter ca. 10 min, så gør punkt 5 (agentens review) valgfrit – egne afprøvninger (punkt 4) og kommentarerne (punkt 6) er kernen. Tag tid på øvelsen ved gen-tjekket før næste hold.
+- Tiden er stram med ventetid på agenten (reelt ca. 15 min arbejde, når gennemgangen er trukket fra). Derfor er punkt 5 (agentens review) valgfrit fra start: README'en siger "spring over efter 10 min" – egne afprøvninger (punkt 4) og kommentarerne (punkt 6) er kernen. Tag tid på øvelsen ved gen-tjekket før næste hold.
 - Patchen er verificeret: `git apply --check` går rent mod en frisk kopi, og `python -m pytest` er grøn efter (61 tests). Hver deltager arbejder i sin egen kopi (fra E01), så en branch + `git apply` er sikkert.
 - **Branchen skal starte fra `start`** (tagget fra E01). Lagt oven på deltagerens egne ændringer fejler patchen: en `find`-kommando fra E03 i `cli.py` eller en ny import fra E06 i `booking.py` giver "patch does not apply", og `--3way` redder det ikke. `python instructor/tjek_plantede_fejl.py` afprøver netop denne vej.
 - Mangler tagget, finder deltageren commit'en "Udgangspunkt" med `git log --oneline` og bruger dens hash. Fra `start` er datafilen også den oprindelige, så PR-2-eksemplet med Kronborg (booking #4) virker, selv om deltageren har ændret data undervejs.

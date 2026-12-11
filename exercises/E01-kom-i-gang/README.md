@@ -50,7 +50,7 @@ Fejler login, så sig til med det samme – instruktøren hjælper, mens du går
 ### Del C – samme agent, to andre steder (ca. 10 min – spring over, hvis du er bagud)
 Terminalen, VS Code-udvidelsen og desktop-appen er den samme agent med de samme indstillinger (`settings.json`, `CLAUDE.md`). Forskellen er, hvordan du ser og godkender ændringerne.
 
-10. **VS Code-udvidelsen:** Åbn projektet med `code .`, åbn `lokalebooking/cli.py`, og klik Claude-ikonet (den orange stjerne) øverst til højre i editoren. Udvidelsen deler login med terminalen. Klik på arbejdsformens navn nederst i promptfeltet og vælg **Manual**. Spørg: *"Hvor er testen for rooms --min-capacity, og hvad dækker den?"* Læg mærke til, hvordan en foreslået ændring vises som diff i editoren.
+10. **VS Code-udvidelsen:** Åbn projektet med `code .`, åbn `lokalebooking/cli.py`, og klik Spark-ikonet (Claude-logoet, den orange stjerne) øverst til højre i editoren. Udvidelsen deler login med terminalen. Klik på arbejdsformens navn nederst i promptfeltet og vælg **Manual**. Spørg: *"Hvor er testen for rooms --min-capacity, og hvad dækker den?"* Læg mærke til, hvordan en foreslået ændring vises som diff i editoren.
 11. **Desktop-appen:** Åbn Claude-appen, vælg fanen **Code**, og vælg mappen `lokalebooking` (lokal session). Log ind med din arbejdskonto, hvis appen beder om det. Vælg **Manual** i rækken under promptfeltet, og stil samme spørgsmål. Læg mærke til diff-visningen og knappen til flere sessioner side om side.
 12. Hvilket sted vil du bruge til hvad? Skriv én linje – vi samler op i plenum.
 

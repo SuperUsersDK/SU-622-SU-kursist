@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 REVIEW = Path.cwd() / "REVIEW.md"
 FILES = r"(?:booking|cli|test_weekly)\.py"
@@ -57,7 +58,7 @@ def report(ok: bool, text: str, hint: str = "") -> None:
 def section(lines: list[str], title: str) -> list[str] | None:
     """The lines under a heading such as '## Kommentarer', up to the next heading at the same level or higher."""
     for i, line in enumerate(lines):
-        if m := re.match(rf"(#+)\s*{title}\b", line.strip(), re.I):
+        if m := re.match(rf"(#+)\s*{title}\b", line.strip(), re.IGNORECASE):
             level = len(m.group(1))
             body = []
             for line in lines[i + 1:]:
@@ -100,17 +101,17 @@ print("Del 1 - formen\n")
 body = section(lines, "Kommentarer")
 report(body is not None, "REVIEW.md har en overskrift \"Kommentarer\"", "Skriv kommentarerne under den (punkt 6).")
 found = comments(body or [])
-placed = [c for c in found if re.search(FILES, c, re.I) and re.search(LINE, c, re.I)]
+placed = [c for c in found if re.search(FILES, c, re.IGNORECASE) and re.search(LINE, c, re.IGNORECASE)]
 report(len(placed) >= 2, f"mindst 2 kommentarer med filnavn og linje ({len(placed)} af {len(found)})",
        "Hver kommentar: filnavn og linje (fx booking.py, linje 126), hvad er galt, hvorfor, og hvad bør ske.")
 
 print("\nDel 2 - afkrydsningsliste over problemerne\n")
 planted = 0
 for title, patterns in PLANTED:
-    hit = any(re.search(p, text, re.I) for p in patterns)
+    hit = any(re.search(p, text, re.IGNORECASE) for p in patterns)
     planted += hit
     print(f"  {'OK  ' if hit else '--  '} {title}")
-extras = [title for title, patterns in EXTRA if any(re.search(p, text, re.I) for p in patterns)]
+extras = [title for title, patterns in EXTRA if any(re.search(p, text, re.IGNORECASE) for p in patterns)]
 for title in extras:
     print(f"  OK   ekstra fund: {title}")
 total = planted + len(extras)
@@ -124,7 +125,7 @@ print(f"  {'OK  ' if section(lines, 'Noter') is not None else 'HUSK'} en overskr
       " og hvad du ville afprøve (punkt 3)")
 print(f"  {'OK  ' if len(found) <= 4 else 'HUSK'} 2-4 kommentarer" + ("" if len(found) <= 4 else
       f" - du har {len(found)}. Hvilke ville du skrive på en rigtig PR?"))
-print(f"  {'OK  ' if re.search(r'hvorfor|fordi|why|because|derfor', text, re.I) else 'HUSK'}"
+print(f"  {'OK  ' if re.search(r'hvorfor|fordi|why|because|derfor', text, re.IGNORECASE) else 'HUSK'}"
       " kommentarerne siger hvorfor, ikke bare 'ret det'")
 
 print()

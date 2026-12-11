@@ -17,13 +17,17 @@ from datetime import datetime
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 sys.path.insert(0, os.getcwd())
 
+if not (Path.cwd() / "lokalebooking").is_dir():
+    sys.exit("Kan ikke finde lokalebooking. Kør tjekket fra projektmappen (cd $HOME\\lokalebooking).")
 try:
     from lokalebooking.booking import BookingError, BookingService
     from lokalebooking.storage import Storage
-except ImportError:
-    sys.exit("Kan ikke finde lokalebooking. Kør tjekket fra projektmappen (cd $HOME\\lokalebooking).")
+except Exception as error:  # noqa: BLE001 - a half-made fix must give a message, not a traceback
+    sys.exit(f"lokalebooking kan ikke importeres: {type(error).__name__}: {error}\n"
+             "Kør `python -m pytest` for at se, hvor fejlen er, ret den, og kør tjekket igen.")
 
 ROOMS = [
     {"id": "kronborg", "name": "Kronborg", "capacity": 12, "equipment": ["screen"], "building": "main", "floor": 2},
@@ -59,12 +63,15 @@ def attempt(room: str, start: tuple[int, int], end: tuple[int, int]) -> bool:
                                    start=datetime(2026, 12, 9, *start), end=datetime(2026, 12, 9, *end), attendees=3)
         except BookingError:
             return False
+        except Exception as error:  # noqa: BLE001 - e.g. a changed signature: say so instead of a traceback
+            sys.exit(f"create_booking fejlede uventet: {type(error).__name__}: {error}\n"
+                     "En booking skal enten lykkes eller give BookingError. Kør `python -m pytest`.")
         return True
 
 
 def git(*args: str) -> str | None:
     try:
-        done = subprocess.run(["git", *args], capture_output=True, encoding="utf-8", errors="replace")
+        done = subprocess.run(["git", *args], capture_output=True, encoding="utf-8", errors="replace", check=False)
     except OSError:
         return None
     return done.stdout.strip() if done.returncode == 0 else None
@@ -90,9 +97,12 @@ if git("rev-parse", "--verify", "--quiet", "start"):
     print("\nHusk:")
     stat = git("diff", "--numstat", "start", "--", "tests") or ""
     removed = sum(int(line.split("\t")[1]) for line in stat.splitlines() if line.split("\t")[1].isdigit())
-    added = sum(int(line.split("\t")[0]) for line in stat.splitlines() if line.split("\t")[0].isdigit())
-    print(f"  {'OK  ' if added else 'HUSK'} regressionstest: {added} linjer er tilføjet i tests/"
-          + ("" if added else " - tilføj en test, der fejlede før rettelsen"))
+    # Tests from E01/E03 are also added since start, so look for one about this case, not just any new line.
+    new_lines = [line[1:].lower() for line in (git("diff", "start", "--", "tests") or "").splitlines()
+                 if line.startswith("+") and not line.startswith("+++")]
+    regression = any(word in line for line in new_lines for word in ("overlap", "conflict", "4711", "kronborg"))
+    print(f"  {'OK  ' if regression else 'HUSK'} regressionstest: en ny test i tests/ handler om overlap/#4711"
+          + ("" if regression else " - tilføj en test, der fejlede før rettelsen"))
     print(f"  {'OK  ' if not removed else 'HUSK'} eksisterende tests er {'urørte' if not removed else f'ændret: {removed} linjer fjernet'}"
           + ("" if not removed else " - ret koden, ikke testene"))
     print(f"  {'OK  ' if git('log', '--grep=4711', '--oneline', 'start..HEAD') else 'HUSK'} en commit nævner #4711")

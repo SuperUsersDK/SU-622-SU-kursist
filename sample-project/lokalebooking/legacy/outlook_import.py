@@ -34,7 +34,8 @@ def read_export(path: Path) -> list[dict[str, str]]:
         missing = [c for c in COLUMNS if c not in (reader.fieldnames or [])]
         if missing:
             raise ValueError(f"{path.name} is missing columns: {', '.join(missing)}")
-        return list(reader)
+        # A short row gives None for the missing columns - treat them as empty, so the row is skipped, not a crash
+        return [{key: value or "" for key, value in row.items() if key is not None} for row in reader]
 
 
 def import_outlook_export(storage: Storage, path: Path, dry_run: bool = False) -> ImportResult:

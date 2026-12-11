@@ -1,7 +1,6 @@
 from datetime import date, datetime
 
 import pytest
-
 from lokalebooking.booking import BookingError
 
 

@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 PROJECT = Path.cwd()
 SETTINGS = PROJECT / ".claude" / "settings.json"
@@ -44,8 +45,14 @@ def load(path: Path) -> tuple[dict | None, str]:
     except OSError:
         return None, "findes ikke"
     except ValueError as error:
+        if "BOM" in str(error):
+            return None, BOM_HINT
         return None, str(error)
     return (data, "") if isinstance(data, dict) else (None, "er ikke et JSON-objekt")
+
+
+BOM_HINT = ("filen starter med en BOM (gemt af Windows PowerShell 5.1 eller en editor). Gem den som UTF-8 uden BOM: "
+            "i VS Code klik på 'UTF-8 with BOM' nederst, 'Save with Encoding', 'UTF-8'")
 
 
 def rules(settings: dict | None, kind: str) -> list[str]:
@@ -71,8 +78,7 @@ def covers_env(rule: str) -> bool:
     if pattern.startswith("~"):
         return False                                 # home-relative: not the project's .env
     pattern = pattern[2:] if pattern.startswith("./") else pattern.lstrip("/")  # /path = project root here
-    if pattern.startswith("**/"):
-        pattern = pattern[3:]
+    pattern = pattern.removeprefix("**/")
     return fnmatch.fnmatchcase(".env", pattern)
 
 

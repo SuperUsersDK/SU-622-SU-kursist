@@ -45,7 +45,9 @@ Feedback fra første hold: resultatet var svært at validere, og materialet unde
 
 ## Instruktørtips
 - Spil gerne produktejer: gå rundt og svar på afklarende spørgsmål, så deltagerne oplever dialogen.
-- Kernen er plan → review af planen → implementering. Implementeringen kører i ét forløb, mens deltageren følger med;
-  bliver den ikke færdig inden 14:30, så lad agenten arbejde videre i pausen og kør tjekket bagefter.
-- Kommer en deltager ikke længere end planen, er det stadig et godt resultat: gennemgå planen med dem, og lad dem køre
-  implementeringen i pausen.
+- Kernen er plan → review af planen → implementering. Implementeringen kører i ét forløb, mens deltageren følger med.
+  Pausen 14:30 flyttes ikke og er ikke buffer: er de ikke færdige, så commit det, de har (skæreordenen: E03 kan stoppe
+  efter skridt 1 – planen er pointen).
+- Kommer en deltager ikke længere end planen, er det stadig et godt resultat: gennemgå planen med dem.
+- Fejler tjekket kun på Charlie (fuldt lokale), har `find` genbrugt kapacitetsreglen fra `create_booking` (BUG-2) –
+  tjekket siger det selv. Ros genbruget, og peg på sag #4712: rettes reglen ét sted, retter den både `book` og `find`.

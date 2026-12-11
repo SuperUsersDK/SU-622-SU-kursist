@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 PROJECT = Path.cwd()
 MAX_LINES = 60   # the README says "højst ca. 60 linjer"
@@ -42,7 +43,7 @@ def read_with_imports(path: Path, seen: set[Path], depth: int = 0) -> list[tuple
 
 def git(*args: str) -> str | None:
     try:
-        done = subprocess.run(["git", *args], capture_output=True, encoding="utf-8", errors="replace")
+        done = subprocess.run(["git", *args], capture_output=True, encoding="utf-8", errors="replace", check=False)
     except OSError:
         return None
     return done.stdout.strip() if done.returncode == 0 else None
@@ -79,9 +80,9 @@ report(lines <= HARD_LIMIT, f"den er kort: {lines} linjer ({names})",
 report(bool(re.search(r"python3?\s+-m\s+pytest", text)), "testkommandoen står der: python -m pytest",
        "Skriv præcis `python -m pytest` - ikke bare `pytest`, som ikke altid virker på Windows.")
 # 07 and 18 as a range ("07:00-18:00", "7 til 18", "mellem 07:00 og 18:00") - not two loose numbers anywhere.
-hours = bool(re.search(r"\b0?7(?:[:.]00)?\s*(?:-|–|—|til|to|until|og|and)\s*18(?:[:.]00)?\b", text, re.I))
+hours = bool(re.search(r"\b0?7(?:[:.]00)?\s*(?:-|–|—|til|to|until|og|and)\s*18(?:[:.]00)?\b", text, re.IGNORECASE))
 weekdays = bool(re.search(r"hverdag|weekday|man(?:dag)?\s*[-–]\s*fre|mon(?:day)?\s*[-–]\s*fri|weekend|lørdag|saturday",
-                          text, re.I))
+                          text, re.IGNORECASE))
 report(hours and weekdays, "reglen om åbningstider står der: hverdage 07:00-18:00",
        "Mangler " + " og ".join(x for x, ok in (("tidspunkterne 07 og 18", hours), ("hverdage", weekdays)) if not ok)
        + ". Agenten kan ikke vide, hvilke af projektets to sæt åbningstider der gælder.")
@@ -90,9 +91,9 @@ report(hours and weekdays, "reglen om åbningstider står der: hverdage 07:00-18
 print("\nHusk:")
 if lines > MAX_LINES:
     advice(False, f"{lines} linjer er over de ca. {MAX_LINES}", "kan noget skæres væk eller flyttes til .claude/rules/?")
-advice(bool(re.search(r"naiv|naive|tzinfo|tidszone|time\s?zone|Europe/Copenhagen", text, re.I)),
+advice(bool(re.search(r"naiv|naive|tzinfo|tidszone|time\s?zone|Europe/Copenhagen", text, re.IGNORECASE)),
        "tider er naive datetimes i lokal tid (ingen tidszone)")
-advice(bool(re.search(r"legacy", text, re.I)), "legacy/ og dens regler (08-17, intet kapacitetstjek) er forældede")
+advice(bool(re.search(r"legacy", text, re.IGNORECASE)), "legacy/ og dens regler (08-17, intet kapacitetstjek) er forældede")
 advice(bool(re.search(r"data/", text)), "data/*.json redigeres ikke i hånden - man skriver en test")
 agents_md = PROJECT / "AGENTS.md"
 if agents_md.is_file() and agents_md.resolve() not in {p for p, _ in files}:

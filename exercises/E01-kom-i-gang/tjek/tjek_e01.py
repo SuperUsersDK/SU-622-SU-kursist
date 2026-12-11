@@ -18,13 +18,14 @@ import tempfile
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 ROOMS = [{"id": room_id, "name": room_id.capitalize(), "capacity": capacity, "equipment": [], "building": "main",
           "floor": 1} for room_id, capacity in [("lille", 4), ("mellem", 8), ("stor", 12)]]
 
 
 def run(*args: str, env: dict | None = None) -> subprocess.CompletedProcess:
-    return subprocess.run(args, capture_output=True, encoding="utf-8", errors="replace", env=env)
+    return subprocess.run(args, capture_output=True, encoding="utf-8", errors="replace", env=env, check=False)
 
 
 def shown(output: str) -> set[str]:

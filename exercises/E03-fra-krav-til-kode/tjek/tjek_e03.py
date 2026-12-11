@@ -18,6 +18,7 @@ import tempfile
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 
 def room(room_id: str, capacity: int, equipment: list[str]) -> dict:
@@ -50,7 +51,7 @@ def find(data: Path, *args: str) -> subprocess.CompletedProcess:
     env = {**os.environ, "LOKALEBOOKING_DATA_DIR": str(data), "PYTHONUTF8": "1"}
     env.pop("CALENDAR_API_KEY", None)
     return subprocess.run([sys.executable, "-m", "lokalebooking", *args], capture_output=True, encoding="utf-8",
-                          errors="replace", env=env)
+                          errors="replace", env=env, check=False)
 
 
 def listed(output: str) -> dict[str, int]:
@@ -89,6 +90,9 @@ with tempfile.TemporaryDirectory() as tmp:
     report("traceback" not in (result.stdout + result.stderr).lower(), "kører uden fejl")
     report(all(r in found for r in ("charlie", "golf", "delta")),
            "finder de ledige lokaler med skærm og plads nok (Charlie, Golf, Delta)")
+    if "charlie" not in found and "golf" in found and "delta" in found:
+        print("       Charlie har 8 pladser til 8 personer - et fuldt lokale skal med. Genbruger find "
+              "kapacitetsreglen fra create_booking? Den afviser et fuldt lokale (support-sag #4712, E04).")
     report("alfa" not in found, "udelader et lokale, der er for lille (Alfa, 6 pladser)")
     report("echo" not in found, "udelader et lokale uden skærm (Echo)")
     report("foxtrot" not in found, "udelader et lokale, der er optaget 08:00-09:00 (Foxtrot)")

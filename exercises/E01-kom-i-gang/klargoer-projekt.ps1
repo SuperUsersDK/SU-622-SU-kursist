@@ -13,12 +13,6 @@ if (Test-Path $Target) {
     Write-Host "Vil du starte forfra, saa omdoeb den foerst, fx: Rename-Item `"$Target`" lokalebooking-gammel"
     exit 1
 }
-if (-not (git config user.name) -or -not (git config user.email)) {
-    Write-Host 'Git kender ikke dit navn og din e-mail endnu. Koer disse to linjer og derefter scriptet igen:'
-    Write-Host '    git config --global user.name "Dit Navn"'
-    Write-Host '    git config --global user.email "dig@firma.dk"'
-    exit 1
-}
 
 $startFolder = (Get-Location).Path
 Write-Host "1/4 Kopierer oevelsesprojektet til $Target"
@@ -33,6 +27,20 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'python -m venv fejlede' }
     & .venv\Scripts\python.exe -m pip install --quiet --disable-pip-version-check -r requirements-dev.txt
     if ($LASTEXITCODE -ne 0) { throw 'pip install fejlede (netvaerk eller proxy?)' }
+
+    Write-Host '3/4 Goer projektet til et Git-repository og saetter tagget "start" paa udgangspunktet'
+    git init --quiet
+    if ($LASTEXITCODE -ne 0) { throw 'git init fejlede' }
+    # The course machine is set up by the instructor, not the participant: if Git has no identity, give this
+    # project one (repo-local, so nothing else on the machine changes). All exercise commits happen in this repo.
+    if (-not (git config user.name)) { git config user.name 'Kursist' }
+    if (-not (git config user.email)) { git config user.email 'kursist@kursus.invalid' }
+    git -c core.safecrlf=false add .
+    if ($LASTEXITCODE -ne 0) { throw 'git add fejlede' }
+    git commit --quiet -m 'Udgangspunkt'
+    if ($LASTEXITCODE -ne 0) { throw 'git commit fejlede' }
+    git tag start
+    if ($LASTEXITCODE -ne 0) { throw 'git tag start fejlede' }
 }
 catch {
     # Remove the half-made copy, so the script can simply be run again.
@@ -41,12 +49,6 @@ catch {
     Write-Host "$($_.Exception.Message). Mappen $Target er fjernet igen, saa du kan koere scriptet igen - sig til instruktoeren."
     exit 1
 }
-
-Write-Host '3/4 Goer projektet til et Git-repository og saetter tagget "start" paa udgangspunktet'
-git init --quiet
-git -c core.safecrlf=false add .
-git commit --quiet -m 'Udgangspunkt'
-git tag start
 
 Write-Host '4/4 Koerer testene'
 & .venv\Scripts\python.exe -m pytest -q

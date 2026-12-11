@@ -10,12 +10,6 @@ if [ -e "$target" ]; then
     echo "Mappen $target findes allerede, så jeg rører den ikke. Omdøb den først, hvis du vil starte forfra."
     exit 1
 fi
-if ! git config user.name >/dev/null || ! git config user.email >/dev/null; then
-    echo 'Git kender ikke dit navn og din e-mail endnu. Kør disse to linjer og derefter scriptet igen:'
-    echo '    git config --global user.name "Dit Navn"'
-    echo '    git config --global user.email "dig@firma.dk"'
-    exit 1
-fi
 
 start_folder="$PWD"
 echo "1/4 Kopierer øvelsesprojektet til $target"
@@ -34,10 +28,16 @@ if ! { python3 -m venv .venv &&
 fi
 
 echo '3/4 Gør projektet til et Git-repository og sætter tagget "start" på udgangspunktet'
-git init --quiet
-git add .
-git commit --quiet -m "Udgangspunkt"
-git tag start
+# No Git identity? Give this project one (repo-local, so nothing else on the machine changes).
+if ! { git init --quiet &&
+       { git config user.name >/dev/null || git config user.name Kursist; } &&
+       { git config user.email >/dev/null || git config user.email kursist@kursus.invalid; } &&
+       git add . && git commit --quiet -m "Udgangspunkt" && git tag start; }; then
+    cd "$start_folder"
+    rm -rf "$target"
+    echo "Git fejlede. Mappen $target er fjernet igen, så du kan køre scriptet igen – sig til instruktøren."
+    exit 1
+fi
 
 echo "4/4 Kører testene"
 .venv/bin/python -m pytest -q

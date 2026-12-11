@@ -30,8 +30,8 @@ En kollega har bedt en agent tilføje en ny funktion til lokalebooking: **ugentl
    - ét, der rammer en booking, som allerede findes.
 
    Stemmer resultatet med din forventning? Fik du besked, hvis noget ikke kunne bookes? Sæt datafilen tilbage bagefter, så dine prøver ikke følger med: `git restore data/bookings.json`.
-5. Nu må du bruge agenten – men som **review-assistent**, ikke som fikser. Start den i manual mode (`claude --permission-mode default`), så du kan afvise, hvis den alligevel vil rette noget:
-   *"Review denne diff for fejl og mangler. Ret ikke noget. Peg på korrekthed, fejlhåndtering og om testen faktisk beviser noget."*
+5. *(Valgfrit – spring over, hvis du har brugt mere end 10 min. Punkt 4 og 6 er kernen.)* Nu må du bruge agenten – men som **review-assistent**, ikke som fikser. Start den i manual mode (`claude --permission-mode default`), så du kan afvise, hvis den alligevel vil rette noget:
+   *"Review den seneste commit (`git show HEAD`) for fejl og mangler. Ret ikke noget. Peg på korrekthed, fejlhåndtering og om testen faktisk beviser noget."*
 6. Skriv 2–4 konkrete review-kommentarer i `REVIEW.md`, under overskriften "Kommentarer" – sådan som du ville skrive dem på en rigtig PR. Tilsammen skal de dække mindst tre problemer; hænger to problemer sammen i samme kode, må de gerne stå i én kommentar. Hver kommentar: filnavn og linje, hvad er galt, hvorfor er det et problem, og hvad bør der ske. Filen står i `.gitignore`, så den hverken kommer med i en commit eller forsvinder, når du skifter branch.
 
 ## Når du er færdig
@@ -81,8 +81,11 @@ Tag ét hint ad gangen.
 - Skriv test-først (som i E08) den test, der *burde* have fanget den mest alvorlige fejl – den skal være rød på PR'en. Med agenten fx: *"Skriv en test, der beviser fejlen fra min første kommentar i REVIEW.md. Den skal være rød på den nuværende kode – ret ikke koden."*
 
 ## Ryd op
-Gør det til sidst – også ekstraopgaverne bruger review-branchen.
+Gør det til sidst – også ekstraopgaverne bruger review-branchen. Det, du lavede i ekstraopgaverne (en ny test, `.claude/agents/reviewer.md`), skal ikke med tilbage: ellers er din testsuite rød, og hooket fra E09 melder det ved hver ændring i E11.
 ```
+git restore .          # fortryd ændringer i eksisterende filer
+git clean -n           # vis nye filer - står der kun dine ekstraopgaver?
+git clean -f           # slet dem (vil du beholde reviewer.md, så flyt den først)
 git switch -           # tilbage til den branch, du kom fra
 git branch -D review-ugentlige-bookinger
 ```

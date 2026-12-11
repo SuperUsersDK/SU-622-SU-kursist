@@ -22,7 +22,7 @@ Rammer:
 - Sagen nævner ét tilfælde. Overvej selv, hvilke andre måder to tidsintervaller kan overlappe på – og hvilke der skal være tilladt.
 - **Stop i tide.** Kører agenten i ring – samme fejl for tredje gang, eller den vil rette testen i stedet for koden – så lad være med at redde sessionen. Tryk Esc, rul tilbage (`/rewind` eller `git restore .`), kør `/clear`, og start forfra med en skarpere prompt, der indeholder det, du har lært. Den kunne fx lyde: *"Sag #4711: Jeg har en test, der fejler, fordi en overlappende booking bliver accepteret. Find årsagen, vis mig linjen, og ret den med den mindst mulige ændring. Ret ikke testene."* – men brug det, du selv har fundet ud af.
 
-**Spring ind:** faldt du fra i E03, eller er fejlen allerede rettet (fx af agenten i E03)? Det gør ikke noget – E04 kræver kun projektet, som det var i E01. Start på en ny gren fra udgangspunktet: `git stash -u` og `git switch -c e04 start`. Bagefter kommer du tilbage med `git switch -` og `git stash pop`.
+**Spring ind:** faldt du fra i E03, eller er fejlen allerede rettet (fx af agenten i E03)? Det gør ikke noget – E04 kræver kun projektet, som det var i E01. Start på en ny gren fra udgangspunktet: `git stash -u` og `git switch -c e04 start`. Bagefter kommer du tilbage med `git switch -` – og `git stash pop`, men kun hvis `git stash -u` gemte noget. Svarede den "No local changes to save", så lad være: så henter `pop` en ældre stash.
 
 ## Når du er færdig
 - **Kør tjekket – det siger ja eller nej, uanset hvordan du promptede.** Fra projektmappen (`cd $HOME\lokalebooking`):

@@ -29,7 +29,7 @@ git clone https://github.com/SuperUsersDK/SU-622-SU-kursist.git
 | | Terminal (CLI) | VS Code-udvidelsen | Desktop-appen |
 |---|---|---|---|
 | Installér | kommandoerne ovenfor | Extensions → "Claude Code" (Anthropic), VS Code 1.94+ | Windows: claude.ai/claude-code/desktop-download?platform=win – derefter fanen **Code** |
-| Start | `claude` i projektmappen | Claude-ikonet øverst til højre i editoren | Code → vælg mappen (Local) |
+| Start | `claude` i projektmappen | Spark-ikonet (Claude-logoet) øverst til højre i editoren | Code → vælg mappen (Local) |
 | Skift arbejdsform | Shift+Tab | klik på modens navn nederst i prompten | rækken under prompten |
 | Kun her | alle kommandoer, `!kommando`, `claude -p` | markering som kontekst (Alt+K), diff med Accept/Reject | flere sessioner side om side, worktrees |
 
@@ -277,6 +277,8 @@ git switch -c e08 start      # ny branch fra udgangspunktet (eNN = øvelsen)
 git switch -                 # tilbage til den branch, du kom fra
 git stash pop                # hent dine ændringer igen
 ```
+
+Kør kun `git stash pop`, hvis `git stash -u` gemte noget. Svarede den "No local changes to save", henter `pop` en ældre stash.
 
 ## Skills, MCP og subagents
 

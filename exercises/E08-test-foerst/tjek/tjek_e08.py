@@ -20,15 +20,19 @@ from datetime import datetime
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 PROJECT = Path.cwd()
 sys.path.insert(0, str(PROJECT))
 
+if not (PROJECT / "lokalebooking").is_dir():
+    sys.exit("Kan ikke finde lokalebooking. Kør tjekket fra projektmappen (cd $HOME\\lokalebooking).")
 try:
     from lokalebooking.booking import BookingError, BookingService
     from lokalebooking.storage import Storage
-except ImportError:
-    sys.exit("Kan ikke finde lokalebooking. Kør tjekket fra projektmappen (cd $HOME\\lokalebooking).")
-if subprocess.run([sys.executable, "-c", "import pytest"], capture_output=True).returncode != 0:
+except Exception as error:  # noqa: BLE001 - a half-made change must give a message, not a traceback
+    sys.exit(f"lokalebooking kan ikke importeres: {type(error).__name__}: {error}\n"
+             "Kør `python -m pytest` for at se, hvor fejlen er, ret den, og kør tjekket igen.")
+if subprocess.run([sys.executable, "-c", "import pytest"], capture_output=True, check=False).returncode != 0:
     sys.exit("pytest mangler i denne Python. Aktivér projektets .venv (se E01), og kør tjekket igen.")
 
 # --- Part 1: behaviour -------------------------------------------------------------------------------------------
@@ -57,6 +61,9 @@ def attempt(start: tuple[int, int], end: tuple[int, int], attendees: int) -> boo
                 start=datetime(2026, 12, 9, *start), end=datetime(2026, 12, 9, *end), attendees=attendees)
         except BookingError:
             return False
+        except Exception as error:  # noqa: BLE001 - e.g. a changed signature: say so instead of a traceback
+            sys.exit(f"create_booking fejlede uventet: {type(error).__name__}: {error}\n"
+                     "En booking skal enten lykkes eller give BookingError. Kør `python -m pytest`.")
         return True
 
 
@@ -127,7 +134,7 @@ CHILD_ENV["PYTHONUTF8"] = "1"
 
 def tests_pass(copy: Path) -> bool:
     done = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider"], cwd=copy,
-                          capture_output=True, encoding="utf-8", errors="replace", env=CHILD_ENV)
+                          capture_output=True, encoding="utf-8", errors="replace", env=CHILD_ENV, check=False)
     return done.returncode == 0
 
 

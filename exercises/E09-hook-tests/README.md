@@ -51,7 +51,7 @@ Hooket skal:
 6. Bed nu agenten om en ændring, der bryder en test, **uden** at den selv må køre testene:
    *"Lad `list_rooms` sortere lokalerne omvendt alfabetisk. Kør ikke testene selv."*
    Agenten får pytest-fejlen fra hooket og fortæller dig, at testene fejler (fx `test_list_rooms_sorted_by_name` og `test_rooms` i `test_cli.py` – flere, hvis du selv har skrevet tests om sorteringen) – uden at du har sagt noget.
-7. Fortryd agentens ændringer med `git restore lokalebooking` (så rører du ikke din nye `.claude/`) eller `/rewind`. Commit så `.claude/` – sådan deler du hooket med holdet, og E10 og E11 bygger videre på filen:
+7. Fortryd agentens ændringer med `git restore lokalebooking tests` (så rører du ikke din nye `.claude/` – og en test, agenten måske har "rettet", kommer tilbage) eller `/rewind`. Commit så `.claude/` – sådan deler du hooket med holdet, og E10 og E11 bygger videre på filen:
    ```
    git add .claude
    git commit -m "Hook: kør testene efter hver ændring"

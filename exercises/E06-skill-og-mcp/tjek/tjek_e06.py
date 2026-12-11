@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 PROJECT = Path.cwd()
 SKILL = PROJECT / ".claude" / "skills" / "ny-regel" / "SKILL.md"
@@ -117,7 +118,7 @@ def list_tools(server: dict) -> tuple[set[str], str]:
     try:
         done = subprocess.run([command, *server.get("args", [])], input="\n".join(map(json.dumps, requests)) + "\n",
                               capture_output=True, encoding="utf-8", errors="replace", timeout=30, cwd=PROJECT,
-                              env={**os.environ, **(server.get("env") or {}), "PYTHONUTF8": "1"})
+                              env={**os.environ, **(server.get("env") or {}), "PYTHONUTF8": "1"}, check=False)
     except (OSError, subprocess.TimeoutExpired) as error:
         return set(), f"serveren kunne ikke startes: {error}"
     for line in done.stdout.splitlines():
@@ -161,11 +162,11 @@ if server is not None:
 print("\nHusk:")
 if fields:
     description = fields.get("description", "")
-    advice(bool(re.search(r"\b(brug|bruges|når|hvornår|use|when|whenever)\b", description, re.I)),
+    advice(bool(re.search(r"\b(brug|bruges|når|hvornår|use|when|whenever)\b", description, re.IGNORECASE)),
            "description siger, hvornår skillen skal bruges", "fx 'Brug når der skal tilføjes en forretningsregel'")
     if fields.get("name") and fields["name"] != "ny-regel":
         advice(False, f"name er {fields['name']!r}", "så hedder skillen /" + fields["name"] + ", ikke /ny-regel")
-    always = re.search(r"data/\*?\.?json|naiv|naive|tzinfo", skill_text, re.I)
+    always = re.search(r"data/\*?\.?json|naiv|naive|tzinfo", skill_text, re.IGNORECASE)
     advice(not always, "skillen beskriver fremgangsmåden; det, der altid gælder, står i CLAUDE.md",
            "skillen nævner '" + always.group(0) + "' - hører det i CLAUDE.md? (Del A, punkt 4)" if always else "")
 if server is not None:

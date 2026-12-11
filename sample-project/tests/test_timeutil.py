@@ -1,7 +1,6 @@
 from datetime import date, datetime
 
 import pytest
-
 from lokalebooking.formatting import format_percent, render_table
 from lokalebooking.timeutil import iter_days, parse_datetime, parse_week, week_start
 

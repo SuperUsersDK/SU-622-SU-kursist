@@ -2,7 +2,6 @@ import json
 from datetime import datetime
 
 import pytest
-
 from lokalebooking.models import Booking
 from lokalebooking.storage import Storage, StorageError
 

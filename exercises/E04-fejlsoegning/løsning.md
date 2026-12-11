@@ -63,4 +63,4 @@ Deltagerne kører tjekket til sidst (se README). Det bygger sine egne data (Kron
 - Tegn de fire overlap-situationer på tavlen (før/inden i, omslutter, inden i, inden i/efter), når de første når til årsagen.
 - Hvis nogen allerede fandt fejlen i E03: lad dem tage ekstraopgaven direkte (uden hints).
   Vil de hellere opleve fejlsøgningen: `git stash -u` (gem evt. ændringer) og `git switch -c e04 start` giver projektet
-  med fejlen igen på en ny branch. Bagefter: `git switch -` tilbage (og `git stash pop`).
+  med fejlen igen på en ny branch. Bagefter: `git switch -` tilbage (og `git stash pop` – kun hvis stash gemte noget, ellers henter den en ældre stash).

@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import pytest
-
 from lokalebooking.legacy.outlook_import import import_outlook_export, read_export
 
 HEADER = "Subject;Start Date;Start Time;End Date;End Time;Location;Organizer;Attendees\n"

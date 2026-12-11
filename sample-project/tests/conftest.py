@@ -1,7 +1,6 @@
 import json
 
 import pytest
-
 from lokalebooking.booking import BookingService
 from lokalebooking.directory import Directory
 from lokalebooking.storage import Storage

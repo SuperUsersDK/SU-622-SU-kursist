@@ -97,6 +97,8 @@ def build_parser() -> argparse.ArgumentParser:
 def _period(args: argparse.Namespace) -> tuple[date, date]:
     if getattr(args, "last", None) and not args.first:
         raise ValueError("--to needs --from")
+    if getattr(args, "last", None) and args.last < args.first:
+        raise ValueError("--to must not be before --from")
     if args.week:
         return args.week, args.week + timedelta(days=6)
     if args.first:
@@ -238,6 +240,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(build_notification(booking))
 
         elif args.command == "cancel":
+            storage.load_orders()  # a broken catering file fails here, before the cancellation is saved
             booking = service.cancel_booking(args.id)
             print(f"Cancelled #{args.id}")
             removed = CateringService(storage, service).cancel_for_booking(args.id)

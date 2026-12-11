@@ -44,7 +44,7 @@ Fanger **ikke**: om deltageren er logget ind med licensen (det er `/status`), og
   - **`/status` viser en API-nøgle i stedet for login:** maskinen har rester fra en tidligere opsætning. En API-nøgle vinder over login (dokumentationen, "Authentication precedence"). Tjek `Get-ChildItem Env:ANTHROPIC*` og `apiKeyHelper` i `$env:USERPROFILE\.claude\settings.json`, fjern dem, og start en ny terminal.
   - *"You've hit your session limit"* (eller *weekly limit*) allerede i E01: sædets grænse er brugt. Sæt deltageren sammen med en sidemand, til grænsen nulstilles, eller bed om flere credits (`instructor/opsaetning.md`, "Kapacitet").
 - **Klargøring (del B):**
-  - "Git kender ikke dit navn": scriptet stopper før kopien. Kør de to `git config`-linjer, det viser, og scriptet igen.
+  - Git-fejl i trin 3: scriptet fjerner kopien igen. Mangler Git blot navn og e-mail, sætter scriptet selv en identitet for projektet (`Kursist`) – deltageren skal aldrig konfigurere Git. Fejler det alligevel, så kør scriptet igen og se Git's fejlbesked.
   - "Mappen findes allerede": deltageren har kørt scriptet før. Omdøb mappen, eller fortsæt i den, hvis `git tag` viser `start`.
   - `No module named pytest` senere: environmentet er ikke aktiveret i den terminal. Kør `.venv\Scripts\Activate.ps1` i projektmappen (prompten viser `(.venv)`).
   - Scripts må ikke køres (`running scripts is disabled`): deltageren står i Windows PowerShell 5.1, hvor standarden er

@@ -31,6 +31,7 @@ result = subprocess.run(
     errors="replace",
     cwd=os.environ.get("CLAUDE_PROJECT_DIR"),
     env={**os.environ, "PYTHONUTF8": "1"},  # pytest writes UTF-8 too, so æøå reach Claude intact
+    check=False,
 )
 if result.returncode not in (0, 5):  # 5 = no tests collected, not a failure
     # The end holds the failures; stderr explains errors such as a missing pytest.

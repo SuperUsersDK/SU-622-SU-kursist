@@ -20,6 +20,7 @@ import tempfile
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 PROJECT = Path.cwd()
 SETTINGS = PROJECT / ".claude" / "settings.json"
@@ -43,7 +44,7 @@ def advice(ok: bool, text: str, hint: str = "") -> None:
 
 def git(*args: str) -> str | None:
     try:
-        done = subprocess.run(["git", *args], capture_output=True, encoding="utf-8", errors="replace")
+        done = subprocess.run(["git", *args], capture_output=True, encoding="utf-8", errors="replace", check=False)
     except OSError:
         return None
     return done.stdout.strip() if done.returncode == 0 else None
@@ -102,7 +103,7 @@ def run_hook(copy: Path, handler: dict) -> subprocess.CompletedProcess:
     env = {k: v for k, v in os.environ.items() if k not in ("LOKALEBOOKING_DATA_DIR", "CALENDAR_API_KEY")}
     return subprocess.run(args, shell=isinstance(args, str), input=json.dumps(event), capture_output=True,
                           encoding="utf-8", errors="replace", cwd=copy, timeout=300,
-                          env={**env, "CLAUDE_PROJECT_DIR": str(copy), "PYTHONUTF8": "1"})
+                          env={**env, "CLAUDE_PROJECT_DIR": str(copy), "PYTHONUTF8": "1"}, check=False)
 
 
 print("Del 1 - konfigurationen\n")
@@ -116,7 +117,10 @@ else:
         settings = json.loads(SETTINGS.read_text(encoding="utf-8"))
         report(isinstance(settings, dict), ".claude/settings.json er gyldig JSON")
     except ValueError as error:
-        report(False, ".claude/settings.json er gyldig JSON", f"{error} - kør `python -m json.tool .claude/settings.json`")
+        report(False, ".claude/settings.json er gyldig JSON",
+               "Filen starter med en BOM (gemt af Windows PowerShell 5.1 eller en editor). Gem den som UTF-8 uden "
+               "BOM: i VS Code klik på 'UTF-8 with BOM' nederst, 'Save with Encoding', 'UTF-8'." if "BOM" in str(error)
+               else f"{error} - kør `python -m json.tool .claude/settings.json`")
 
 handler = None
 if isinstance(settings, dict):
@@ -137,11 +141,13 @@ if isinstance(settings, dict):
         good_matcher = [g for g in groups if matches_exactly_edit_and_write(g.get("matcher"))]
         report(bool(good_matcher), "matcheren rammer Edit og Write - og kun dem",
                f"Fandt {[g.get('matcher') for g in groups]}. Værktøjsnavnene er eksakte: \"Edit|Write\" (hint 2).")
-        handlers = [h for g in good_matcher for h in (g.get("hooks") or []) if isinstance(h, dict)]
+        handlers = [h for g in good_matcher if isinstance(g.get("hooks"), list)
+                    for h in g["hooks"] if isinstance(h, dict)]
         handler = next((h for h in handlers if h.get("type") == "command"
-                        and "run_tests.py" in str(h.get("command", ""))), None)
+                        and isinstance(h.get("command"), str) and "run_tests.py" in h["command"]), None)
         report(handler is not None, "hooket har \"type\": \"command\" og kører run_tests.py",
-               f"Fandt {handlers or 'ingen handlers'} under gruppens \"hooks\"." if good_matcher else "")
+               f"Fandt {handlers or 'ingen handlers'} under gruppens \"hooks\". \"hooks\" er en liste, og "
+               f"\"command\" er én tekststreng." if good_matcher else "")
 
 print("\nDel 2 - hooket afprøvet i en kopi af projektet\n")
 if handler is None:

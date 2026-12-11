@@ -87,7 +87,7 @@ class Server:
             try:
                 text = str(func(**(params.get("arguments") or {})))
                 return {"content": [{"type": "text", "text": text}], "isError": False}
-            except Exception as error:  # report tool errors to the model, not as protocol errors
+            except Exception as error:  # noqa: BLE001 - report tool errors to the model, not as protocol errors
                 return {"content": [{"type": "text", "text": f"Error: {error}"}], "isError": True}
         raise RpcError(-32601, f"Method not found: {method}")
 
@@ -106,7 +106,7 @@ class Server:
             reply["result"] = self.handle(message)
         except RpcError as error:
             reply["error"] = {"code": error.code, "message": error.message}
-        except Exception:
+        except Exception:  # noqa: BLE001 - any bug becomes an Internal error reply, logged to stderr
             traceback.print_exc(file=sys.stderr)  # stderr is the server's log
             reply["error"] = {"code": -32603, "message": "Internal error"}
         return reply

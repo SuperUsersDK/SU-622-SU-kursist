@@ -6,9 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-import pytest
-
 import helligdage
+import pytest
 import vejr
 from mini_mcp import DEFAULT_PROTOCOL_VERSION, Server
 
@@ -119,7 +118,7 @@ def test_stdio_session():
     ]
     stdin = "\n".join(line if isinstance(line, str) else json.dumps(line) for line in lines) + "\n"
     proc = subprocess.run([sys.executable, str(HERE / "helligdage.py")], input=stdin, capture_output=True,
-                          encoding="utf-8", timeout=10)
+                          encoding="utf-8", timeout=10, check=False)
     replies = [json.loads(line) for line in proc.stdout.splitlines()]
     assert proc.returncode == 0, proc.stderr
     assert [r["id"] for r in replies] == [1, None, 2]

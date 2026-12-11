@@ -80,8 +80,8 @@ index d53dbac..7be1e51 100644
 +                      f"{booking.start:%Y-%m-%d %H:%M}-{booking.end:%H:%M}")
 +
          elif args.command == "cancel":
+             storage.load_orders()  # a broken catering file fails here, before the cancellation is saved
              booking = service.cancel_booking(args.id)
-             print(f"Cancelled #{args.id}")
 diff --git a/tests/test_weekly.py b/tests/test_weekly.py
 new file mode 100644
 index 0000000..bd27806

@@ -2,8 +2,12 @@ import json
 from datetime import date, datetime
 
 import pytest
-
-from lokalebooking.catering import CateringError, CateringService, format_kroner, order_deadline
+from lokalebooking.catering import (
+    CateringError,
+    CateringService,
+    format_kroner,
+    order_deadline,
+)
 
 MENU = [
     {"id": "coffee", "name": "Coffee and tea", "price_ore": 2500},
